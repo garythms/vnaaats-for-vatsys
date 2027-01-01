@@ -26,3 +26,5 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 #estags=1
 # The 'Relevant controllers' list replaces vatSys's own ATC list (which shows every controller in range). off = leave vatSys's list alone.
 #atclist=own
+# Pilot chat: the bridge sends the FDD's messages to pilots and passes pilot messages to the FDD. off = neither.
+#chat=on

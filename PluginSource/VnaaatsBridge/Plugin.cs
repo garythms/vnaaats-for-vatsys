@@ -66,6 +66,7 @@ namespace VnaaatsBridge
 
             // Only the controllers that matter, instead of every controller in range (atclist=off keeps vatSys's own list)
             AtcWindow.Start();
+            PilotChat.Start();
             var atc = new CustomToolStripMenuItem(
                 CustomToolStripMenuItemWindowType.Main,
                 CustomToolStripMenuItemCategory.Windows,

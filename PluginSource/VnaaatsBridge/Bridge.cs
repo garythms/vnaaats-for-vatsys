@@ -71,6 +71,7 @@ namespace VnaaatsBridge
                         case "takeactivate": Activate = v == "1"; break;
                         case "autocouple": AutoCouple = v != "0"; break;
                         case "estags": EuroScopeTags = v != "0"; break;
+                        case "chat": PilotChat.Enabled = v != "off" && v != "0"; break;
                         case "atclist": AtcWindow.Enabled = v != "off" && v != "0"; break;
                         case "relevance": Relevance.SetMode(v); break;
                         case "relevantminutes": int rm; if (int.TryParse(v, out rm)) Relevance.Minutes = Math.Max(10, Math.Min(240, rm)); break;
@@ -118,7 +119,7 @@ namespace VnaaatsBridge
     /// </summary>
     internal static class Bridge
     {
-        public const string Version = "0.8-live-test";
+        public const string Version = "0.9-live-test";
 
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
         private static Timer _poll;
@@ -266,12 +267,12 @@ namespace VnaaatsBridge
 
         // ---- http ----------------------------------------------------------------------------------------
 
-        private static string Url(string path, string extra)
+        internal static string Url(string path, string extra)
         {
             return Config.Server + path + "?code=" + Uri.EscapeDataString(Config.Key) + extra;
         }
 
-        private static string Get(string url)
+        internal static string Get(string url)
         {
             using (var resp = Http.GetAsync(url).GetAwaiter().GetResult())
             {
@@ -485,6 +486,18 @@ namespace VnaaatsBridge
 
         private static Result Execute(string type, string callsign, JObject args)
         {
+            if (type == "natmsg" || type == "chatmsg")      // Auto RCL / RCL REQ message, and replies typed on the FDD strip: a private message to the pilot
+            {
+                string said = (string)args["chat"];
+                if (string.IsNullOrEmpty(said))
+                {
+                    string t = (string)args["text"] ?? "";              // EuroScope types ".msg CALLSIGN text": vatSys sends just the text
+                    string head = ".msg " + callsign + " ";
+                    said = t.StartsWith(head, StringComparison.OrdinalIgnoreCase) ? t.Substring(head.Length) : t;
+                }
+                return PilotChat.Send(callsign, said);       // no flight plan needed: the pilot only has to be online
+            }
+
             FDR fdr = GetFDRs.ToList().FirstOrDefault(f => string.Equals(f.Callsign, callsign, StringComparison.OrdinalIgnoreCase));
             if (fdr == null)
             {

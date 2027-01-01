@@ -109,3 +109,6 @@ or for files already copied, right-click each .dll > Properties > Unblock. Or in
 
 0.11 rebuild note: the first 0.11 DLL was built against the wrong .NET and vatSys said "Method not found: String.TrimEnd(Char)" (composition error). This zip's VnaaatsBridge.dll is built against the .NET Framework 4.7.2
 reference assemblies. The zip's Labels.xml and Tracks.xml are the EuroScope-look versions (see the 0.7-0.10 notes above): copy them too (keep your old ones as .old).
+
+Release Tag fix: the FDD's Release Tag now uses vatSys's own release (it tells the network to stop tracking), so the aircraft really is released. Before, it only changed vatSys's local copy.
+

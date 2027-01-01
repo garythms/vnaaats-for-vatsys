@@ -572,7 +572,9 @@ namespace VnaaatsBridge
 
                 case "untrack":
                     if (!fdr.IsTrackedByMe) { return Result.Fail(callsign + " is not tracked by you"); }
-                    HandoffToNone(fdr);
+                    // MMI.HandoffToNone tells the network to stop tracking first (what vatSys's own Release does);
+                    // the bare FDP2.HandoffToNone only changed vatSys's local copy, so the flight stayed tracked by me.
+                    MMI.HandoffToNone(fdr);
                     return Result.Good("Released " + callsign + " (tracked by me now: " + fdr.IsTrackedByMe + ")");
 
                 case "transfer":

@@ -76,6 +76,8 @@ namespace VnaaatsBridge
                         case "conflicts": Parity.ConflictsOn = v != "0" && v != "off"; break;
                         case "selcal": SelcalSend.Window = v == "window"; break;
                         case "chat": PilotChat.Enabled = v != "off" && v != "0"; break;
+                        case "rx": RxReport.Enabled = v != "off" && v != "0"; break;
+                        case "nattracks": NatTracks.Enabled = v == "on" || v == "1"; break;
                         case "atclist": AtcWindow.Enabled = v != "off" && v != "0"; break;
                         case "relevance": Relevance.SetMode(v); break;
                         case "relevantminutes": int rm; if (int.TryParse(v, out rm)) Relevance.Minutes = Math.Max(10, Math.Min(240, rm)); break;
@@ -123,7 +125,7 @@ namespace VnaaatsBridge
     /// </summary>
     internal static class Bridge
     {
-        public const string Version = "0.10-live-test";
+        public const string Version = "0.11-live-test";
 
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
         private static Timer _poll;
@@ -204,6 +206,8 @@ namespace VnaaatsBridge
             MMI.SelectedTrackChanged += (s, e) => ReportSelected();
             _poll = new Timer(_ => PollOnce(), null, 2000, Timeout.Infinite);
             _slow = new Timer(_ => SlowTasks(), null, 5000, 10000);
+            RxReport.Start();
+            NatTracks.Start();
         }
 
         // ---- logging -------------------------------------------------------------------------------------

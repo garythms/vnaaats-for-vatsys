@@ -392,6 +392,8 @@ namespace VnaaatsBridge
             {
                 sb.AppendLine("  hidden " + kv.Key + ": " + kv.Value.Why);
             }
+            sb.AppendLine();
+            sb.AppendLine(ColourDiag.Report());
             return sb.ToString().TrimEnd();
         }
     }

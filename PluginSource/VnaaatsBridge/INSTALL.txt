@@ -1,5 +1,5 @@
-vNAAATS Bridge for vatSys - live test, version 0.7
-===================================================
+vNAAATS Bridge for vatSys - live test, version 0.11
+====================================================
 
 What it does: lets the vNAAATS FDD (vnaaats.com) control vatSys - Track, Untrack, Transfer, SELCAL, Contact Me, Highlight -
 and tells the server about tracking, cleared level and SELCAL changes so the FDD stays in step. Not yet run inside vatSys.
@@ -86,3 +86,17 @@ Use
 
 Report back: the log lines (especially FAILED ones). They are also saved in vnaaats-bridge.log next to the dll and, unless
 remotelog=0, copied to the server.
+
+Version 0.11:
+* FDD radio receive from vatSys voice (RX): while vatSys's own voice (Audio for VATSIM) is connected, the bridge tells the server who vatSys is hearing on your
+  frequencies (callsigns and frequency only, nothing is recorded or transmitted). The FDD then shows the talker box, Last RX and F3 as it does with TrackAudio, and Auto RCL waits
+  while somebody is talking. Used only while the bridge is reporting; TrackAudio, if it is connected, is left alone. rx=off turns it off. Needs the server and FDD that go
+  with this bridge (not yet released); the bridge log says 'Radio: reporting what vatSys hears...' once it is sending.
+* Colours and tags, diagnosis: the window's 'Show filter result' now also lists every aircraft the bridge gave NO colour to, with the reason (no callsign found, or an error),
+  because vatSys then draws it itself (announced flights in purple) and the tag items are empty too. Please send that part of the report if some aircraft are purple or have no tag.
+* Current NAT tracks (option): 'Build today's NAT tracks map' in the window (or nattracks=on in vnaaats-bridge.cfg, which also builds at start-up and every 30 minutes)
+  writes today's tracks from the natTrak feed into  Maps\Tracks and Airways\Current NAT Tracks.xml  of the profile. vatSys reads maps when it STARTS, so the new tracks show the next time vatSys is started:
+  Maps > Tracks and Airways > Current NAT Tracks. If the feed cannot be reached the old file is left as it was.
+* Transfer lines map (Shannon and GOTA lines): the profile files in this zip are Maps\FIR\Transfer Lines.xml, Positions.xml (lists it) and Colours.xml (adds its violet colour).
+  Copy all three (and Maps\Tracks and Airways\Current NAT Tracks.xml) into the profile folder, restart vatSys, and look under Maps > FIR > Transfer Lines. If the profile is later updated from
+  GitHub, vatSys replaces these files with the published ones, so copy them again until they are published.

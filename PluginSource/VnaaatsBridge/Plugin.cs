@@ -174,13 +174,30 @@ namespace VnaaatsBridge
                     {
                         return TagData.Of(cs, fdr).Symbol;   // blue, orange when mine, white when offered to me, green for voice reports
                     }
+                    ColourDiag.Note("no callsign: no flight plan and no pilot data for the track", Where(track));
                 }
             }
             catch (Exception ex)
             {
                 Bridge.LogOnce("filter-error", "Traffic filter failed, all traffic is shown: " + ex.GetType().Name + " " + ex.Message);
+                ColourDiag.Note("error: " + ex.GetType().Name + " " + (ex.Message.Length > 60 ? ex.Message.Substring(0, 60) : ex.Message), Where(track));
             }
             return null;
+        }
+
+        /// <summary>A short identity for a track in the report: its callsign if known, else where it is.</summary>
+        private static string Where(Track track)
+        {
+            try
+            {
+                FDR fdr = track.GetFDR(false);
+                if (fdr != null && !string.IsNullOrEmpty(fdr.Callsign)) { return fdr.Callsign; }
+                var pilot = track.GetPilot();
+                if (pilot != null && !string.IsNullOrEmpty(pilot.Callsign)) { return pilot.Callsign; }
+                var c = track.GetLocation();
+                return "unknown aircraft at " + c.Latitude.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + "," + c.Longitude.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
+            }
+            catch { return "unknown aircraft"; }
         }
 
         public CustomColour SelectGroundTrackColour(Track track)

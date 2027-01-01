@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Maps>
+  <!-- Filled in by the vNAAATS Bridge (option nattracks=on, or the button in its window) with today's North Atlantic Tracks. Empty until then. -->
+  <Map Type="System" Name="Current NAT Tracks" Priority="1" CustomColourName="OffWhite">
+  </Map>
+</Maps>

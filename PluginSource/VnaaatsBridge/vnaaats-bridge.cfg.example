@@ -34,3 +34,7 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 #conflicts=on
 # SELCAL: auto = tones and written message by themselves; window = only open vatSys's SELCAL window.
 #selcal=auto
+# Tell the server who vatSys's voice is hearing, for the FDD's talker box / Last RX. off = do not.
+#rx=on
+# Build today's NAT tracks as a vatSys map (shows the next time vatSys starts). on = at start-up and every 30 minutes.
+#nattracks=off

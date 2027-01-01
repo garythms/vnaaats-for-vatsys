@@ -73,6 +73,16 @@ namespace VnaaatsBridge
             AddButton("1. Show selected aircraft", 10, y, ShowSelected);
             AddButton("Poll server now", 200, y, (s, e) => Bridge.PollNow());
             AddButton("Clear log", 370, y, (s, e) => _log.Clear());
+            y += 36;
+            AddButton("Build today's NAT tracks map", 10, y, (s, e) =>
+            {
+                Write("Building the NAT tracks map from the natTrak feed...");
+                System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+                {
+                    string result = NatTracks.BuildNow(true);
+                    try { BeginInvoke((Action)(() => Write(result))); } catch { }
+                });
+            });
 
             y += 36;
             Controls.Add(new Label { Left = 10, Top = y + 4, Width = 110, Text = "Cleared level (FL):" });

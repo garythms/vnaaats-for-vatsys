@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Profile Name="NAT" FullName="Gander Oceanic">
-	<Version AIRAC="NEEKO" Revision="" PublishDate="20251105" UpdateURL="https://github.com/garythms/vnaaats-for-vatsys/raw/main/Published/" />
+	<Version AIRAC="NEEKO" Revision="1" PublishDate="20270101" UpdateURL="https://github.com/garythms/vnaaats-for-vatsys/raw/main/Published/" />
 	<Servers>
 		<VATSIMStatus url="https://status.vatsim.net/" />
 		<GRIB url="https://sawbe.com/GRIB/" />

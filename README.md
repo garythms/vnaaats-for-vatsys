@@ -5,7 +5,7 @@ vatSys is used here as the traffic display; control functions are handled in the
 
 Started from the Gander Oceanic vatSys dataset (`czqoocavatsim/nat-oceanic-dataset`, AIRAC NEEKO, published 5 November 2025). Full history is kept.
 
-**Not yet published.** `Profile.xml` and `Published/` must be updated and the profile zip rebuilt before any release, because vatSys clients update from `Published/`. Navigraph data is not stored in this repository; each user loads their own Navigraph data in vatSys.
+**Release 1 (1 January 2027).** CPDLC is handled in the vNAAATS FDD, not in vatSys, so the bundled vatACARS plugin is removed. Gander callsign is CZQO_FSS. vatSys clients update from `Published/`: whenever `Profile.xml` changes, rebuild `Published/profile.zip` and copy `Profile.xml` into `Published/`. Airspace data is still AIRAC NEEKO; each user should load their own Navigraph data in vatSys (none is stored here).
 
 ---
 

@@ -31,9 +31,9 @@
     <CFL QuickLevel="10000" />
     <ArrivalLists/>
     <ControllerInfo>
-      <Line>"Shanwick Radio" or "Gander Radio" | CPDLC N/A.</Line>
-      <Line>Covering Shanwick (EGGX) and Gander Oceanic (CZQX) OCAs.</Line>
-      <Line>Oceanic Clearance on nattrak.vatsim.net. Clearance not available on CPDLC.</Line>
+      <Line>"Shanwick Radio" or "Gander Radio" | CPDLC via the vNAAATS FDD.</Line>
+      <Line>Covering Shanwick (EGGX) and Gander Oceanic (CZQO) OCAs.</Line>
+      <Line>Oceanic Clearance on nattrak.vatsim.net.</Line>
     </ControllerInfo>
   </Position>
   <Position Name="Gander Oceanic" Type="ASD" DefaultCenter="+541700.000-0454000.000" DefaultRange="2200" VisibilityRange="600">  
@@ -62,9 +62,9 @@
     <CFL QuickLevel="10000" />
     <ArrivalLists/>
     <ControllerInfo>
-      <Line>"Gander Radio" | CPDLC N/A.</Line>
+      <Line>"Gander Radio" | CPDLC via the vNAAATS FDD.</Line>
       <Line>Covering Gander OCA.</Line>
-      <Line>Oceanic Clearance on nattrak.vatsim.net. Clearance not available on CPDLC.</Line>
+      <Line>Oceanic Clearance on nattrak.vatsim.net.</Line>
     </ControllerInfo>
   </Position>
   <Position Name="Shanwick Oceanic" Type="ASD" DefaultCenter="+535000.000-0200400.000" DefaultRange="2200" VisibilityRange="600">  
@@ -94,9 +94,9 @@
     <CFL QuickLevel="10000" />
     <ArrivalLists/>
     <ControllerInfo>
-      <Line>"Shanwick Radio" | CPDLC N/A.</Line>
+      <Line>"Shanwick Radio" | CPDLC via the vNAAATS FDD.</Line>
       <Line>Covering Shanwick OCA.</Line>
-      <Line>Oceanic Clearance on nattrak.vatsim.net. Clearance not available on CPDLC.</Line>
+      <Line>Oceanic Clearance on nattrak.vatsim.net.</Line>
     </ControllerInfo>
   </Position>
   <Position Name="Gander Delivery" Type="ASD" DefaultCenter="+524919.000-0550000.000" DefaultRange="2000" VisibilityRange="500">
@@ -122,7 +122,7 @@
     <ControllerInfo>
     <Line>"Gander Oceanic"</Line>
       <Line>Gander Voice Delivery VHF.</Line>
-      <Line>Oceanic Clearance on nattrak.vatsim.net. Clearance not available on CPDLC.</Line>
+      <Line>Oceanic Clearance on nattrak.vatsim.net.</Line>
     </ControllerInfo>
   </Position>
   <Position Name="Shanwick Delivery" Type="ASD" DefaultCenter="+524919.000-0123000.000" DefaultRange="2000" VisibilityRange="500">
@@ -148,7 +148,7 @@
     <ControllerInfo>
     <Line>"Shanwick Oceanic"</Line>
       <Line>Shanwick Voice Delivery VHF.</Line>
-      <Line>Oceanic Clearance on nattrak.vatsim.net. Clearance not available on CPDLC.</Line>
+      <Line>Oceanic Clearance on nattrak.vatsim.net.</Line>
     </ControllerInfo>
   </Position>
 </Positions>

@@ -1,3 +1,14 @@
+# vNAAATS for vatSys
+
+vatSys profile data for the North Atlantic oceanic airspace (Gander and Shanwick), maintained for vNAAATS.
+vatSys is used here as the traffic display; control functions are handled in the vNAAATS FDD.
+
+Started from the Gander Oceanic vatSys dataset (`czqoocavatsim/nat-oceanic-dataset`, AIRAC NEEKO, published 5 November 2025). Full history is kept.
+
+**Not yet published.** `Profile.xml` and `Published/` must be updated and the profile zip rebuilt before any release, because vatSys clients update from `Published/`. Navigraph data is not stored in this repository; each user loads their own Navigraph data in vatSys.
+
+---
+
 # NAT-Gander-and-shanwick
 
 North atantic track combined Gander and Shanwick

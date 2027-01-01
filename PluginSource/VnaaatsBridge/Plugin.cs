@@ -63,6 +63,15 @@ namespace VnaaatsBridge
 
             // Connects to the vNAAATS server (settings in vnaaats-bridge.cfg next to this dll)
             Bridge.Start();
+
+            // Only the controllers that matter, instead of every controller in range (atclist=off keeps vatSys's own list)
+            AtcWindow.Start();
+            var atc = new CustomToolStripMenuItem(
+                CustomToolStripMenuItemWindowType.Main,
+                CustomToolStripMenuItemCategory.Windows,
+                new ToolStripMenuItem("Relevant controllers"));
+            atc.Item.Click += (s, e) => AtcWindow.Show_();
+            MMI.AddCustomMenuItem(atc);
         }
 
         internal static void ShowWindow()

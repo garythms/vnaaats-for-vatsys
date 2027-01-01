@@ -34,7 +34,19 @@ the airspace; the tag shows callsign (red star if natTrak was sent), level with 
 (?370), ground speed (N485) or the assigned Mach (M84) with a request (?M85), H/O, * if not equipped, and with the extended tag the type and
 destination, then the note. The tag layout is the profile's Labels.xml, so ALSO copy the Labels.xml from this zip into your profile folder
 (rename the old one to Labels.xml.old first) and restart vatSys. To go back: put the old Labels.xml back and add estags=0 to vnaaats-bridge.cfg.
-The conflict colours (yellow and red) and the jet-shaped symbol are not copied: vatSys draws its own symbol shape and has its own alerts.
+The conflict colours (yellow and red) are not copied: vatSys has its own alerts.
+
+Version 0.8 (profile files as well as the dll):
+* Jet symbol: the EuroScope jet shape replaces vatSys's aircraft symbol. Copy Tracks.xml from this zip into your profile folder (keep the old one as Tracks.xml.old). vatSys
+  chooses the symbol by squawk, so the jet is SOLID when the aircraft squawks 2000 and an OUTLINE otherwise (EuroScope uses 'cleared or tracked').
+* Relevant controllers: vatSys cannot filter its own ATC list, so the plugin switches that list off (Settings > ATC List can turn it back on)
+  and opens its own 'Relevant controllers' window: only Gander, Shanwick, New York, Santa Maria, Reykjavik, Scottish, Shannon (not EISN_L),
+  Gander Domestic, Moncton, Montreal, Brest, Edmonton and Nuuk centre/FSS positions, and you. Windows menu > Relevant controllers opens it again.
+  atclist=off in vnaaats-bridge.cfg leaves vatSys's own list alone.
+* Shannon transfer line and GOTA line: a new map 'FIR/Transfer Lines' (violet), drawn from the SHANNON_TRANS and GOTA boundaries in the profile's
+  Volumes.xml. Copy Positions.xml and 'Maps/FIR/Transfer Lines.xml' from this zip into your profile folder; it is switched on for North Alantic Tracks,
+  Gander Oceanic and Shanwick Oceanic (or tick it under Maps > FIR > Transfer Lines).
+  The profile already had some lines named GOTA off Newfoundland (45-53N, 50-54W); those are untouched.
 
 Use
 * Log in to the FDD on the same position you are connected to in vatSys (or put  me=CZQO_FSS  in the cfg).

@@ -71,6 +71,7 @@ namespace VnaaatsBridge
                         case "takeactivate": Activate = v == "1"; break;
                         case "autocouple": AutoCouple = v != "0"; break;
                         case "estags": EuroScopeTags = v != "0"; break;
+                        case "atclist": AtcWindow.Enabled = v != "off" && v != "0"; break;
                         case "relevance": Relevance.SetMode(v); break;
                         case "relevantminutes": int rm; if (int.TryParse(v, out rm)) Relevance.Minutes = Math.Max(10, Math.Min(240, rm)); break;
                         case "tailminutes": int tm; if (int.TryParse(v, out tm)) Relevance.TailMinutes = Math.Max(0, Math.Min(120, tm)); break;
@@ -117,7 +118,7 @@ namespace VnaaatsBridge
     /// </summary>
     internal static class Bridge
     {
-        public const string Version = "0.7-live-test";
+        public const string Version = "0.8-live-test";
 
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
         private static Timer _poll;

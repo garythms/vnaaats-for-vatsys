@@ -98,3 +98,6 @@ profile's real boundaries (build it with mono and run it with the path to Volume
 (`VNAAATS_Callsign`, `_Level`, `_LevelReq`, `_Speed`, `_SpeedReq`, `_Handoff`, `_Equip`, `_TypeDest`, `_Scratch`, `_NtStar`, `_Owner`), laid out by the
 test `Labels.xml` (branch `euroscope-look-test`), and colours the symbol in `SelectASDTrackColour`. Colours are the EuroScope plugin's (`Styles.h`).
 `estags=0` turns it off. `tests/TagDataTest.cs` checks the colour rules.
+
+## Relevant controllers (0.8)
+`AtcFilter.cs` decides which controllers count (same rule as the web display's neighbour list); `AtcWindow.cs` switches vatSys's ATC list off and shows only those. `atclist=off` disables it. `tests/AtcTest.cs` checks the rule.

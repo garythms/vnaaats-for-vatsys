@@ -1,123 +1,75 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Radars xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" generated="Sat Jan  9 11:14:36 2021">
-<!--Ocean ADSB coverage-->
-  <Radar Name="ADSC1" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+50.000</Lat>
-    <Long>-40.000</Long>
+<!--Ocean ADSB coverage: small sites that together cover only the oceanic side (20N-85N, out to 8W) and stop before 5.5W, so European traffic is not drawn-->
+  <Radar Name="ADSC1" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+70.000</Lat>
+    <Long>-56.000</Long>
   </Radar>
-  <Radar Name="ADSC2" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+55.000</Lat>
-    <Long>-40.000</Long>
+  <Radar Name="ADSC2" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+44.000</Lat>
+    <Long>-28.000</Long>
   </Radar>
-  <Radar Name="ADSC3" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+60.000</Lat>
-    <Long>-40.000</Long>
+  <Radar Name="ADSC3" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+42.000</Lat>
+    <Long>-66.000</Long>
   </Radar>
-  <Radar Name="ADSC4" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+59.000</Lat>
-    <Long>-20.000</Long>
+  <Radar Name="ADSC4" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+24.000</Lat>
+    <Long>-42.000</Long>
   </Radar>
-  <Radar Name="ADSC5" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+54.000</Lat>
-    <Long>-19.000</Long>
+  <Radar Name="ADSC5" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+28.000</Lat>
+    <Long>-72.000</Long>
   </Radar>
-  <Radar Name="ADSC6" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+49.000</Lat>
-    <Long>-20.000</Long>
+  <Radar Name="ADSC6" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+28.000</Lat>
+    <Long>-24.000</Long>
   </Radar>
-  <Radar Name="ADSC7" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+63.000</Lat>
-    <Long>-50.000</Long>
-  </Radar>
-  <Radar Name="ADSC8" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+59.000</Lat>
-    <Long>-50.000</Long>
-  </Radar>
-  <Radar Name="ADSC9" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+55.000</Lat>
-    <Long>-50.000</Long>
-  </Radar>
-  <Radar Name="ADSC10" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+49.000</Lat>
-    <Long>-50.000</Long>
-  </Radar>
-  <Radar Name="ADSC11" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+45.000</Lat>
-    <Long>-50.000</Long>
-  </Radar>
-  <Radar Name="ADSC12" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+40.000</Lat>
-    <Long>-50.000</Long>
-  </Radar>
-  <Radar Name="ADSC13" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+60.000</Lat>
-    <Long>-30.000</Long>
-  </Radar>"
-  <Radar Name="ADSC14" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+55.000</Lat>
-    <Long>30.000</Long>
-  </Radar>
-  <Radar Name="ADSC15" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+50.000</Lat>
-    <Long>-30.000</Long>
-  </Radar>
-  <Radar Name="ADSC15" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+45.000</Lat>
-    <Long>-50.000</Long>
-  </Radar>
-  <Radar Name="ADSC16" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+40.000</Lat>
-    <Long>-50.000</Long>
-  </Radar>
-  <Radar Name="ADSC17" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+45.500</Lat>
-    <Long>-40.000</Long>
-  </Radar>
-  <Radar Name="ADSC18" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+45.500</Lat>
-    <Long>-30.000</Long>
-  </Radar>
-  <Radar Name="ADSC19" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+44.500</Lat>
-    <Long>-20.000</Long>
-  </Radar>
-  <Radar Name="ADSC20" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+43.000</Lat>
-    <Long>-09.000</Long>
-  </Radar>
-  <Radar Name="ADSC21" Type="ADSB" Elevation="10000" MaxRange="2000">
+  <Radar Name="ADSC7" Type="ADSB" Elevation="10000" MaxRange="900">
     <Lat>+58.000</Lat>
-    <Long>-60.000</Long>
+    <Long>-36.000</Long>
   </Radar>
-  <Radar Name="ADSC22" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+62.000</Lat>
-    <Long>-60.000</Long>
+  <Radar Name="ADSC8" Type="ADSB" Elevation="10000" MaxRange="700">
+    <Lat>+76.000</Lat>
+    <Long>-64.000</Long>
   </Radar>
-  <Radar Name="ADSC23" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+53.000</Lat>
-    <Long>-60.000</Long>
-  </Radar>
-  <Radar Name="ADSC24" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+59.000</Lat>
-    <Long>-9.000</Long>
-  </Radar>
-  <Radar Name="ADSC25" Type="ADSB" Elevation="10000" MaxRange="2000">
+  <Radar Name="ADSC9" Type="ADSB" Elevation="10000" MaxRange="900">
     <Lat>+46.000</Lat>
-    <Long>-10.500</Long>
+    <Long>-88.000</Long>
   </Radar>
-  <Radar Name="ADSC26" Type="ADSB" Elevation="10000" MaxRange="2000">
+  <Radar Name="ADSC10" Type="ADSB" Elevation="10000" MaxRange="900">
     <Lat>+64.000</Lat>
-    <Long>-20.000</Long>
+    <Long>-42.000</Long>
   </Radar>
-  <Radar Name="ADSC27" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+64.000</Lat>
-    <Long>-47.000</Long>
+  <Radar Name="ADSC11" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+34.000</Lat>
+    <Long>-24.000</Long>
   </Radar>
-  <Radar Name="ADSC28" Type="ADSB" Elevation="10000" MaxRange="2000">
-    <Lat>+48.350</Lat>
-    <Long>-09.000</Long>
+  <Radar Name="ADSC12" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+50.000</Lat>
+    <Long>-30.000</Long>
   </Radar>
-  <!--Canada Radar coverage-->
+  <Radar Name="ADSC13" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+20.000</Lat>
+    <Long>-22.000</Long>
+  </Radar>
+  <Radar Name="ADSC14" Type="ADSB" Elevation="10000" MaxRange="500">
+    <Lat>+80.000</Lat>
+    <Long>-64.000</Long>
+  </Radar>
+  <Radar Name="ADSC15" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+20.000</Lat>
+    <Long>-72.000</Long>
+  </Radar>
+  <Radar Name="ADSC16" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+66.000</Lat>
+    <Long>-46.000</Long>
+  </Radar>
+  <Radar Name="ADSC17" Type="ADSB" Elevation="10000" MaxRange="900">
+    <Lat>+72.000</Lat>
+    <Long>-64.000</Long>
+  </Radar>
+<!--Canada Radar coverage-->
   <Radar Name="CanSB1" Type="SSR_ModeC" Elevation="100" MaxRange="300">
     <Lat>+44.8713</Lat>
     <Long>-65.5094</Long>
@@ -182,11 +134,7 @@
     <Lat>+67.2997</Lat>
     <Long>-78.1447</Long>
   </Radar>
-  <Radar Name="CanPri1" Type="PRI" Elevation="1000" MaxRange="800">
-    <Lat>+44.8713</Lat>
-    <Long>-58.5094</Long>
-  </Radar>
-  <Radar Name="ShanPri1" Type="PRI" Elevation="100" MaxRange="800">
+  <Radar Name="ShanPri1" Type="PRI" Elevation="100" MaxRange="121">
     <Lat>+53.000</Lat>
     <Long>-9.000</Long>
   </Radar>
@@ -194,11 +142,11 @@
     <Lat>+53.000</Lat>
     <Long>-09.000</Long>
   </Radar>
-  <Radar Name="MadridModeC" Type="SSR_ModeC" Elevation="1000" MaxRange="300">
+  <Radar Name="MadridModeC" Type="SSR_ModeC" Elevation="1000" MaxRange="148">
     <Lat>+43.000</Lat>
     <Long>-9.000</Long>
   </Radar>
-  <Radar Name="MadridPRI" Type="PRI" Elevation="1000" MaxRange="800">
+  <Radar Name="MadridPRI" Type="PRI" Elevation="1000" MaxRange="148">
     <Lat>+43.000</Lat>
     <Long>-9.000</Long>
   </Radar>
@@ -206,7 +154,7 @@
     <Lat>+53.000</Lat>
     <Long>-09.000</Long>
   </Radar>
-  <Radar Name="MadridADSB" Type="ADSB" Elevation="1000" MaxRange="800">
+  <Radar Name="MadridADSB" Type="ADSB" Elevation="1000" MaxRange="148">
     <Lat>+43.000</Lat>
     <Long>-9.000</Long>
   </Radar>

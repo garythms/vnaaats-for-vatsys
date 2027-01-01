@@ -11,7 +11,7 @@ handling checked against the server's real command output; **not yet run inside 
 
 | FDD command | What the plugin does in vatSys | Result to look for |
 |---|---|---|
-| Track | `MMI.AcceptJurisdiction`, then `FDP2.SetCFL` if a level was given; notes SELCAL | aircraft becomes yours; level changes; result line says "tracked by me now: True" |
+| Track | takes the aircraft without activation or estimates: plain accept, else accept naming your own sector, else inhibit then accept (activation only with `takeactivate=1`); then `FDP2.SetCFL` if a level was given; notes SELCAL | aircraft becomes yours; the result line lists each step with the vatSys state before and after |
 | Untrack | `FDP2.HandoffToNone` | aircraft released |
 | Transfer | `MMI.HandoffJurisdiction` to the sector whose callsign matches the target (else opens the handoff menu) | handoff offered |
 | SELCAL | opens vatSys's SELCAL window for the aircraft and notes the code | window opens; you press its send button |

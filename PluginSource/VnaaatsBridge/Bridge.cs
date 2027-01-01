@@ -32,6 +32,7 @@ namespace VnaaatsBridge
         public static string Me = "";
         public static int PollSeconds = 3;
         public static bool RemoteLog = true;
+        public static bool Activate = false;     // takeactivate=1: allow the vatSys activation step (EST) as a last resort when taking an aircraft
         public static string Path = "";
         public static string Problem = "";
 
@@ -64,6 +65,7 @@ namespace VnaaatsBridge
                         case "me": Me = new string(v.ToUpperInvariant().Where(c => char.IsLetterOrDigit(c) || c == '_' || c == '-').ToArray()); break;
                         case "poll": int p; if (int.TryParse(v, out p)) PollSeconds = Math.Max(2, Math.Min(10, p)); break;
                         case "remotelog": RemoteLog = v != "0"; break;
+                        case "takeactivate": Activate = v == "1"; break;
                     }
                 }
                 Uri u;
@@ -106,7 +108,7 @@ namespace VnaaatsBridge
     /// </summary>
     internal static class Bridge
     {
-        public const string Version = "0.3-live-test";
+        public const string Version = "0.4-live-test";
 
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
         private static Timer _poll;
@@ -393,6 +395,61 @@ namespace VnaaatsBridge
             return null;
         }
 
+        private static void Step(FDR fdr, StringBuilder sb, string name, Action act)
+        {
+            string before = fdr.State.ToString();
+            try
+            {
+                act();
+                sb.Append(name + " (" + before + " -> " + fdr.State + (fdr.IsTrackedByMe ? ", now mine" : "") + "); ");
+            }
+            catch (Exception ex)
+            {
+                sb.Append(name + " failed: " + ex.GetType().Name + " " + Trim(ex.Message, 60) + "; ");
+            }
+        }
+
+        /// <summary>
+        /// Takes an aircraft without the vatSys steps the NAT does not use (activation, departure, estimates).
+        /// Tries, in order, and stops at the first that makes the aircraft yours:
+        ///   1. the ordinary accept,
+        ///   2. accept naming your own controlled sector directly,
+        ///   3. inhibit the flight (vatSys lets anyone accept an inhibited flight), then accept,
+        ///   4. only if takeactivate=1 in the cfg: activate it (EST) then accept.
+        /// Every step and the state before and after it is written to the result, so the log shows which one works.
+        /// </summary>
+        private static bool TakeAircraft(FDR fdr, out string how)
+        {
+            var sb = new StringBuilder("started in state " + fdr.State + ": ");
+            Sector mySector = MMI.SectorsControlled != null ? MMI.SectorsControlled.FirstOrDefault() : null;
+
+            Step(fdr, sb, "accept", () => MMI.AcceptJurisdiction(fdr));
+            if (!fdr.IsTrackedByMe && mySector != null)
+            {
+                Step(fdr, sb, "accept as sector " + mySector.Name, () => FDP2.AcceptJurisdiction(fdr, mySector));
+            }
+            if (!fdr.IsTrackedByMe)
+            {
+                Step(fdr, sb, "inhibit", () => FDP2.Inhibit(fdr));
+                Step(fdr, sb, "accept after inhibit", () => MMI.AcceptJurisdiction(fdr));
+                if (!fdr.IsTrackedByMe)
+                {
+                    Step(fdr, sb, "un-inhibit (put back)", () => FDP2.UnInhibit(fdr));
+                }
+            }
+            if (!fdr.IsTrackedByMe && Config.Activate)
+            {
+                Step(fdr, sb, "activate (EST, local only)", () => FDP2.EstFDR(fdr, false));
+                Step(fdr, sb, "accept after activate", () => MMI.AcceptJurisdiction(fdr));
+            }
+            if (!fdr.IsTrackedByMe && mySector == null)
+            {
+                sb.Append("you control no sector (choose your position in vatSys Settings > Position); ");
+            }
+            how = sb.ToString().TrimEnd(' ', ';');
+            return fdr.IsTrackedByMe;
+        }
+
         private static string Code(JObject args)
         {
             string text = (string)args["text"] ?? "";
@@ -421,6 +478,7 @@ namespace VnaaatsBridge
                     {
                         bool mine = fdr.IsTrackedByMe;
                         bool offered = HandoffToMe(fdr);
+                        string took = "";
                         if (!mine)
                         {
                             if (fdr.IsTracked && !offered)
@@ -428,7 +486,12 @@ namespace VnaaatsBridge
                                 string by = fdr.ControllingSector != null ? fdr.ControllingSector.Name : "someone else";
                                 return Result.Fail(callsign + " is already tracked by " + by);
                             }
-                            MMI.AcceptJurisdiction(fdr);
+                            string how;
+                            if (!TakeAircraft(fdr, out how))
+                            {
+                                return Result.Fail("vatSys would not let you take " + callsign + " (state " + fdr.State + "). Tried: " + how);
+                            }
+                            took = how;
                         }
                         string extra = "";
                         int level = (int?)args["level"] ?? 0;
@@ -448,7 +511,7 @@ namespace VnaaatsBridge
                             extra += ", SELCAL " + sel + " noted";
                         }
                         return Result.Good((offered ? "Accepted the handoff" : mine ? "Already tracking" : "Asked vatSys to track") + " " + callsign + extra +
-                                           " (tracked by me now: " + fdr.IsTrackedByMe + "). The FDD is updated within a few seconds.");
+                                           " (tracked by me now: " + fdr.IsTrackedByMe + "; " + took + "). The FDD is updated within a few seconds.");
                     }
 
                 case "untrack":

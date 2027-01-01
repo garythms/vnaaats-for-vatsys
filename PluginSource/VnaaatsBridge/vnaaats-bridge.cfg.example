@@ -10,3 +10,6 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 #poll=3
 # Send a copy of the plugin log to the server (1) or keep it on this PC only (0)
 #remotelog=1
+# Taking an aircraft never uses vatSys's activation/estimate steps unless you switch this on (1).
+# Leave it off: the plugin tries the other ways first and the log shows which one worked.
+#takeactivate=0

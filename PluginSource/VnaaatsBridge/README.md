@@ -1,25 +1,32 @@
 # vNAAATS Bridge (test plugin)
 
-A small vatSys plugin for one job: prove, on a real vatSys install, that a plugin can do what the
-vNAAATS FDD will later ask vatSys to do. **It does not talk to the vNAAATS server or to any website.**
-Every action is a button in a test window, applied to the aircraft you have selected in vatSys.
+A vatSys plugin that lets the **vNAAATS FDD control vatSys**, built as a test: it connects to the vNAAATS server the same way
+the EuroScope plugin does, carries out the FDD's commands in vatSys, and reports what happened (or what failed) back to the
+server and into its own window and log. So you test from the FDD itself, with no code to edit or rebuild between tests.
 
-Written against the public-beta `vatSys.exe` (assembly version 0.4.9305). Compile-checked against that file;
-**not yet run inside vatSys**. That is what this test is for.
+Written against the public-beta `vatSys.exe` (1.4.20, assembly 0.4.9305). Compile-checked against that file and its command
+handling checked against the server's real command output; **not yet run inside vatSys**. That is what this test is for.
 
-## What the buttons call
+## What the FDD buttons do in vatSys
 
-| Button | vatSys call | What to look for |
+| FDD command | What the plugin does in vatSys | Result to look for |
 |---|---|---|
-| 1. Show selected aircraft | reads `FDR` properties | callsign, cleared level, tracked-by-me, controlling sector, remarks |
-| 2. Set cleared level | `FDP2.SetCFL(fdr, -1, feet, false, false)` | the level on the label / strip changes; no message is sent |
-| 3. Accept jurisdiction | `MMI.AcceptJurisdiction(fdr)` | aircraft becomes yours (tracked) |
-| 4. Open handoff menu | `MMI.OpenHandoffMenu(fdr)` | vatSys's own handoff menu opens |
-| 5. Open Contact Me menu | `MMI.OpenContactMeMenu(track)` | vatSys's own Contact Me menu opens |
-| 6. Open SELCAL window | `MMI.OpenSELCALWindow(fdr)` | vatSys's SELCAL window opens for the aircraft |
-| 7. Set status tag | plugin-held text shown by label item `VNAAATS_Status` | text appears on the label |
+| Track | `MMI.AcceptJurisdiction`, then `FDP2.SetCFL` if a level was given; notes SELCAL | aircraft becomes yours; level changes; result line says "tracked by me now: True" |
+| Untrack | `FDP2.HandoffToNone` | aircraft released |
+| Transfer | `MMI.HandoffJurisdiction` to the sector whose callsign matches the target (else opens the handoff menu) | handoff offered |
+| SELCAL | opens vatSys's SELCAL window for the aircraft and notes the code | window opens; you press its send button |
+| Contact Me | selects the aircraft and opens vatSys's Contact Me menu | menu opens; you pick the frequency |
+| Highlight | selects the aircraft | aircraft selected |
+| Takeover (relief) | same as Track without level | aircraft becomes yours |
+| RCL message, plan and route edits | not supported yet (reported back as failed with that message) | |
 
-The SELCAL label item `VNAAATS_Selcal` shows the code from `SEL/XXXX` in the flight plan remarks.
+Also sent to the server: the aircraft you select in vatSys (the FDD follows it), the list of aircraft you track,
+and a copy of the plugin log (`remotelog=1`).
+
+The manual test window (Windows > "vNAAATS Bridge test") shows the link status and the live log, and still has buttons
+to try each vatSys call by hand on the selected aircraft.
+
+The label items `VNAAATS_Status` and `VNAAATS_Selcal` (see Labels.xml below) show a status tag and the SELCAL code.
 
 ## Build
 
@@ -34,21 +41,26 @@ Result: `bin\Release\net472\VnaaatsBridge.dll`.
 ## Install and test
 
 1. Copy `VnaaatsBridge.dll` into the `Plugins` folder of the vatSys profile you are testing
-   (for this project: `Documents\vatSys Files\Profiles\<profile name>\Plugins\`). Restart vatSys.
+   (for this project: `Documents\vatSys Files\Profiles\<profile name>\Plugins\`).
+   Next to it, copy `vnaaats-bridge.cfg.example` to `vnaaats-bridge.cfg` and put your own plugin key in it
+   (the `key=` value from the EuroScope plugin's `vnaaats.cfg`). Restart vatSys.
 2. To see the status tag and SELCAL on the label, add these two lines to a `<DataLine>` in the profile's
    `Labels.xml` (the same way `NAT_Popup` is used there):
 
        <Item Type="VNAAATS_Status" />
        <Item Type="VNAAATS_Selcal" />
 
-3. **Use the vatSys sweatbox / offline mode, not the live VATSIM network.** Buttons 3 to 6 can send
-   messages to other controllers and pilots.
-4. Menu bar: Windows > "vNAAATS Bridge test". Select an aircraft, press the buttons, and copy the log
-   box contents (including any FAILED lines) back to the project so the next step is based on what
-   really happened.
+3. **Use the vatSys sweatbox, not the live VATSIM network.** Tracking, handoff and Contact Me can send
+   messages to other controllers and pilots. Also do not run EuroScope on the same position at the same time:
+   both would report the tracked list and selected aircraft for it.
+4. Connect vatSys, open the FDD, log in on the same position (or set `me=` in the cfg to it) and use the FDD's
+   Track / Transfer / SELCAL / Contact Me buttons. Open Windows > "vNAAATS Bridge test" to see each command and its result.
+   Keep the log lines (especially FAILED ones) to report back; the same lines are kept in `vnaaats-bridge.log` next
+   to the dll and, with `remotelog=1`, on the server.
 
-## Next steps (after the test)
+## Not done yet
 
-* Read the vNAAATS server's aircraft and command feed and apply commands to vatSys (same calls as above).
-* Send vatSys changes (`OnFDRUpdate`) back to the server.
-* Decide how Contact Me is sent (vatSys has no public "send" call, only its own menu).
+* The server is not told about flight plans or tracking changes made in vatSys itself (`OnFDRUpdate` is empty), so the
+  FDD will not show the aircraft as tracked until the server's own data says so.
+* Contact Me and SELCAL only open vatSys's own window or menu (vatSys has no public "send" call for Contact Me).
+* Sending the RCL message to a pilot, flight plan and route edits.

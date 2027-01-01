@@ -1,0 +1,12 @@
+# Copy this file to  vnaaats-bridge.cfg  in the same folder as VnaaatsBridge.dll and fill in the key.
+# Never share or commit vnaaats-bridge.cfg: the key identifies you.
+server=https://vnaaats.com
+# Your personal plugin key: the same value as  key=  in the EuroScope plugin's vnaaats.cfg
+key=PASTE_YOUR_PLUGIN_KEY_HERE
+# Optional: the position whose FDD commands this vatSys should carry out, e.g. CZQO_FSS.
+# Leave it out to use the callsign you are connected to vatSys with.
+#me=CZQO_FSS
+# Seconds between checks for commands (2 to 10)
+#poll=3
+# Send a copy of the plugin log to the server (1) or keep it on this PC only (0)
+#remotelog=1

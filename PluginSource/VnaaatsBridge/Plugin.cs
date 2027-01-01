@@ -47,6 +47,9 @@ namespace VnaaatsBridge
                 new ToolStripMenuItem("vNAAATS Bridge test"));
             _menu.Item.Click += (s, e) => ShowWindow();
             MMI.AddCustomMenuItem(_menu);
+
+            // Connects to the vNAAATS server (settings in vnaaats-bridge.cfg next to this dll)
+            Bridge.Start();
         }
 
         internal static void ShowWindow()
@@ -98,14 +101,19 @@ namespace VnaaatsBridge
                     };
 
                 case SelcalItem:
-                    var m = SelcalRegex.Match(flightDataRecord.Remarks ?? "");
-                    if (!m.Success)
+                    string code;
+                    if (!Bridge.Selcal.TryGetValue(flightDataRecord.Callsign, out code))
                     {
-                        return null;
+                        var m = SelcalRegex.Match(flightDataRecord.Remarks ?? "");
+                        if (!m.Success)
+                        {
+                            return null;
+                        }
+                        code = m.Groups[1].Value;
                     }
                     return new CustomLabelItem()
                     {
-                        Text = m.Groups[1].Value,
+                        Text = code,
                         Border = BorderFlags.None,
                         ForeColourIdentity = Colours.Identities.Default,
                     };

@@ -16,26 +16,47 @@ namespace VnaaatsBridge
         private readonly TextBox _log = new TextBox();
         private readonly TextBox _level = new TextBox();
         private readonly TextBox _status = new TextBox();
+        private readonly Label _link = new Label();
+
+        private void OnBridgeLog(string line)
+        {
+            if (IsDisposed || !IsHandleCreated)
+            {
+                return;
+            }
+            try { BeginInvoke((Action)(() => _log.AppendText(line + Environment.NewLine))); } catch { }
+        }
 
         public TestWindow()
         {
             Text = "vNAAATS Bridge - test";
-            Size = new Size(640, 560);
+            Size = new Size(640, 600);
             StartPosition = FormStartPosition.CenterScreen;
             TopMost = true;
 
             var warn = new Label
             {
                 Left = 10, Top = 8, Width = 600, Height = 34,
-                Text = "TEST ONLY. Use the vatSys sweatbox / offline mode, not the live network: some actions " +
-                       "(accept, handoff, contact me) send messages to other controllers and pilots.",
+                Text = "TEST ONLY. Use the vatSys sweatbox, not the live network: commands from the FDD and the " +
+                       "buttons below (accept, handoff, contact me) can send messages to other controllers and pilots.",
                 ForeColor = Color.DarkRed,
             };
             Controls.Add(warn);
 
-            int y = 48;
+            _link.SetBounds(10, 44, 605, 34);
+            _link.ForeColor = Color.DarkBlue;
+            Controls.Add(_link);
+            var refresh = new System.Windows.Forms.Timer { Interval = 1000 };
+            refresh.Tick += (s, e) => _link.Text = Bridge.StatusText();
+            refresh.Start();
+            Disposed += (s, e) => { refresh.Stop(); Bridge.LogLine -= OnBridgeLog; };
+            Bridge.LogLine += OnBridgeLog;
+            _link.Text = Bridge.StatusText();
+
+            int y = 84;
             AddButton("1. Show selected aircraft", 10, y, ShowSelected);
-            AddButton("Clear log", 200, y, (s, e) => _log.Clear());
+            AddButton("Poll server now", 200, y, (s, e) => Bridge.PollNow());
+            AddButton("Clear log", 370, y, (s, e) => _log.Clear());
 
             y += 36;
             Controls.Add(new Label { Left = 10, Top = y + 4, Width = 110, Text = "Cleared level (FL):" });

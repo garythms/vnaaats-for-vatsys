@@ -71,6 +71,10 @@ namespace VnaaatsBridge
                         case "takeactivate": Activate = v == "1"; break;
                         case "autocouple": AutoCouple = v != "0"; break;
                         case "estags": EuroScopeTags = v != "0"; break;
+                        case "retrack": Parity.RetrackOn = v != "0" && v != "off"; break;
+                        case "notes": Parity.NotesOn = v != "0" && v != "off"; break;
+                        case "conflicts": Parity.ConflictsOn = v != "0" && v != "off"; break;
+                        case "selcal": SelcalSend.Window = v == "window"; break;
                         case "chat": PilotChat.Enabled = v != "off" && v != "0"; break;
                         case "atclist": AtcWindow.Enabled = v != "off" && v != "0"; break;
                         case "relevance": Relevance.SetMode(v); break;
@@ -119,7 +123,7 @@ namespace VnaaatsBridge
     /// </summary>
     internal static class Bridge
     {
-        public const string Version = "0.9-live-test";
+        public const string Version = "0.10-live-test";
 
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
         private static Timer _poll;
@@ -337,6 +341,8 @@ namespace VnaaatsBridge
                 }
                 AutoCouple();
                 SyncTracking();
+                Parity.RetrackTick();
+                Parity.ConflictsTick();
             }
             catch (Exception ex)
             {
@@ -385,7 +391,7 @@ namespace VnaaatsBridge
             Log("Command " + id + " " + (r.Ok ? "OK" : "FAILED") + ": " + r.Message);
             try
             {
-                Get(Url("/PluginCommandDone", "&id=" + id + "&ok=" + (r.Ok ? "1" : "0") + "&msg=" + Uri.EscapeDataString(Trim(r.Message, 200))));
+                Get(Url("/PluginCommandDone", "&id=" + id + "&ok=" + (r.Ok ? "1" : "0") + "&msg=" + Uri.EscapeDataString(Trim(r.Message, type == "planget" ? 6000 : 200))));
             }
             catch (Exception ex)
             {
@@ -445,6 +451,8 @@ namespace VnaaatsBridge
         ///   4. only if takeactivate=1 in the cfg: activate it (EST) then accept.
         /// Every step and the state before and after it is written to the result, so the log shows which one works.
         /// </summary>
+        internal static bool TakeAircraftForRetrack(FDR fdr, out string how) { return TakeAircraft(fdr, out how); }
+
         private static bool TakeAircraft(FDR fdr, out string how)
         {
             var sb = new StringBuilder("started in state " + fdr.State + ": ");
@@ -581,10 +589,30 @@ namespace VnaaatsBridge
                 case "selcal":
                     {
                         string code = Code(args);
+                        if (code.Length != 4 && Selcal.TryGetValue(callsign, out code) == false) { code = ""; }
+                        if (code.Length != 4)
+                        {
+                            var m = SelcalRx.Match(fdr.Remarks ?? "");
+                            code = m.Success ? m.Groups[1].Value.ToUpperInvariant() : "";
+                        }
                         if (code.Length == 4) { Selcal[callsign] = code; }
+                        string why = SelcalSend.Window ? "set to open the window only" : SelcalSend.Send(code);
+                        if (why.Length == 0)
+                        {
+                            return Result.Good("SELCAL " + SelcalSend.Dashed(code) + " sent for " + callsign + " (tones on your frequency, then the written message)");
+                        }
                         MMI.OpenSELCALWindow(fdr);
-                        return Result.Good("SELCAL window opened for " + callsign + (code.Length == 4 ? " (code " + code + " noted)" : "") + " - press its send button");
+                        return Result.Good("SELCAL window opened for " + callsign + (code.Length == 4 ? " (code " + code + ")" : "") + " - press its send button (" + why + ")");
                     }
+
+                case "planget":
+                    return PlanEdit.Get(fdr);
+
+                case "planset":
+                    return PlanEdit.Set(fdr, args["plan"] as JObject);
+
+                case "routeset":
+                    return PlanEdit.SetRoute(fdr, (string)args["text"] ?? "");
 
                 case "contactme":
                     if (track == null) { return Result.Fail(callsign + " has no track on the vatSys display"); }
@@ -894,7 +922,7 @@ namespace VnaaatsBridge
             }
             try
             {
-                if (!Paused && Config.Problem.Length == 0 && Me().Length > 0)
+                if (!Paused && Config.Problem.Length == 0 && Me().Length > 0 && Parity.TrackedReportAllowed)
                 {
                     // which aircraft this controller is tracking (read on vatSys's own thread)
                     string list = "";
@@ -923,6 +951,7 @@ namespace VnaaatsBridge
                 if (!Paused && Config.Problem.Length == 0 && Config.EuroScopeTags)
                 {
                     TagData.Refresh(Get(Url("/GetAllFlightData", "&sort=0")));
+                    if (Me().Length > 0) { Parity.NotesTick(); }
                 }
             }
             catch (Exception ex)

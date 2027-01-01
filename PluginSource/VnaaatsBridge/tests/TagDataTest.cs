@@ -13,12 +13,16 @@ static class TagTest
     static int Main(string[] a)
     {
         TagData.Refresh(File.ReadAllText(a[0]));
-        Is("two flights read", TagData.Count == 2);
+        Is("three flights read", TagData.Count == 3);
         var baw = TagData.Get("baw117");
         Is("level 350, Mach 84, type/arrival, scratch", baw.Level == 350 && baw.Mach == 84 && baw.Type == "B772" && baw.Arrival == "KJFK" && baw.Scratch == "HOLD 10W");
         Is("not equipped read as false", !baw.Equipped);
         var dlh = TagData.Get("DLH400");
         Is("request 370 / M85, natTrak sent, voice reports", dlh.ReqLevel == 370 && dlh.ReqMach == 85 && dlh.NtSent && dlh.Voice && dlh.CmAt > 0);
+
+        Is("connected by CPDLC: flagged", baw.Cpdlc && !dlh.Cpdlc);
+        Is("released after UNICOM: not flagged", !TagData.Get("UAL1").Cpdlc);
+        Is("CPDLC callsign shown in brackets", TagData.CallsignText("BAW117") == "[BAW117]");
 
         var l1 = TagData.Of("BAW117", null);
         Is("tracked by someone else, cleared: blue text, blue callsign, blue symbol", l1.Tracked && l1.Cleared && Same(l1.Text, TagData.Blue) && Same(l1.Callsign, TagData.Blue) && Same(l1.Symbol, TagData.Blue));

@@ -1,0 +1,5 @@
+[
+ {"callsign":"BAW117","type":"B772","arrival":"KJFK","trackedBy":"NAT_CTR","trackedById":"NAT_CTR","scratch":"HOLD 10W","assignedLevel":"350","assignedMach":"84","isEquipped":false,"cpdlc":true,"cpdlcRelease":false},
+ {"callsign":"DLH400","type":"A388","arrival":"KORD","trackedBy":"","trackedById":"","scratch":"","assignedLevel":"","assignedMach":"","reqLevel":370,"reqMach":85,"isEquipped":true,"ntSent":true,"voiceReports":true,"cmAt":1700000000,"cpdlc":false},
+ {"callsign":"UAL1","type":"B789","arrival":"EGLL","cpdlc":true,"cpdlcRelease":true}
+]

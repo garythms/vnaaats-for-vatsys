@@ -25,6 +25,7 @@ namespace VnaaatsBridge
         public bool Equipped = true;
         public bool NtSent;            // the natTrak reminder has been sent
         public bool Voice;             // the pilot reports positions by voice
+        public bool Cpdlc;             // connected to our CPDLC station: the callsign is shown in [brackets]
         public double CmAt;            // when Contact Me was sent from the FDD (unix seconds), 0 = never
     }
 
@@ -81,6 +82,7 @@ namespace VnaaatsBridge
                     NtSent = Truthy(t["ntSent"]),
                     Voice = Truthy(t["voiceReports"]),
                     CmAt = Dbl(t["cmAt"]),
+                    Cpdlc = Truthy(t["cpdlc"]) && !Truthy(t["cpdlcRelease"]),
                 };
                 next[cs] = r;
             }
@@ -150,6 +152,9 @@ namespace VnaaatsBridge
             return l;
         }
 
+        /// <summary>The callsign as shown on the tag for an aircraft connected by CPDLC: [BAW123].</summary>
+        public static string CallsignText(string cs) { return "[" + cs + "]"; }
+
         private static CustomLabelItem Item(string text, CustomColour colour)
         {
             return new CustomLabelItem()
@@ -186,7 +191,8 @@ namespace VnaaatsBridge
 
                 case Plugin.CallsignItem:
                 {
-                    CustomLabelItem it = Item(cs, l.Callsign);
+                    // [CALLSIGN] in square brackets while the aircraft is connected to our CPDLC station (as in EuroScope)
+                    CustomLabelItem it = Item(r != null && r.Cpdlc ? CallsignText(cs) : cs, l.Callsign);
                     // Contact Me sent from the FDD and nobody tracking: a yellow outline, red after 20 minutes (gone after 4 hours)
                     if (r != null && r.CmAt > 0 && !l.Tracked)
                     {

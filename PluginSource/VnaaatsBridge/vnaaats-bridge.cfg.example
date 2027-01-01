@@ -28,3 +28,9 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 #atclist=own
 # Pilot chat: the bridge sends the FDD's messages to pilots and passes pilot messages to the FDD. off = neither.
 #chat=on
+# Parity with the EuroScope plugin (all on by default, off = 0 or off):
+#retrack=on
+#notes=on
+#conflicts=on
+# SELCAL: auto = tones and written message by themselves; window = only open vatSys's SELCAL window.
+#selcal=auto

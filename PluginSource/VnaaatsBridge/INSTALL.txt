@@ -62,6 +62,21 @@ Version 0.9 - pilot chat:
 * chat=off in vnaaats-bridge.cfg turns all of this off. If a vatSys update changes the internal call, the log says so and everything else keeps working.
 * This needs the V2 server and display changes on the pilot-chat branch: until those are released, messages are sent but not shown on the FDD.
 
+Version 0.10 - what EuroScope does that vatSys was missing:
+* Callsigns show in [brackets] while the aircraft is connected to our CPDLC station (and the brackets go when the tag is released after UNICOM).
+* Flight plan and route edit from the FDD now reach vatSys: the FDD's Edit plan box reads the plan from vatSys and writes your changes back (vatSys's own
+  flight plan change). Route edit replaces only the oceanic fixes, keeping the departure, airways and arrival. Only the controller tracking the aircraft can.
+  vatSys keeps no fuel figure, so the fuel boxes show 00:00 and are ignored. Please check one on the sweatbox: the log line says what vatSys did.
+* Scratchpad note: a note typed in vatSys (the flight plan's Global Ops field, which vatSys shares with other vatSys controllers) goes to the FDD, and a note
+  typed on the FDD is written into vatSys for aircraft you track. 15 characters, capitals. notes=off turns it off.
+* Re-track: after a vatSys crash or reconnect the bridge asks the server which aircraft you had (it remembers for 5 minutes) and takes them back as their flight
+  plans arrive (up to 3 minutes). retrack=off turns it off. The server's 'who tracks what' list is not updated until this has finished.
+* Conflict alerts: the same short-term conflict check as the EuroScope plugin (same separation minima, same warning/critical rules) for aircraft in or just out of
+  the oceanic airspace, reported to the FDD's conflict box for pairs that include an aircraft you track. Nothing is drawn in vatSys itself. conflicts=off turns it off.
+* SELCAL from the FDD is now sent by itself: the two tone pairs go out on the frequency set to transmit in vatSys (its own voice), and when the tones finish
+  vatSys sends the written 'SELCAL AB-CD'. If vatSys voice is not connected, or nothing is set to transmit, the SELCAL window opens as before.
+  selcal=window keeps the old way always. TrackAudio is not involved with vatSys: vatSys has its own voice.
+
 Use
 * Log in to the FDD on the same position you are connected to in vatSys (or put  me=CZQO_FSS  in the cfg).
 * Press the FDD's Track / Transfer / SELCAL / Contact Me buttons. Each result appears in the test window log.

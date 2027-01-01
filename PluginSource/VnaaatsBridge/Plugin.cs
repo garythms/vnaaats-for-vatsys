@@ -160,6 +160,7 @@ namespace VnaaatsBridge
         {
             try
             {
+                if (Highlight.ColourFor(Where(track)) != null) { return Highlight.ColourFor(Where(track)); }
                 bool hide = Relevance.ShouldHide(track);
                 Relevance.ApplyLabel(track, hide);
                 if (hide && Relevance.UseColour)

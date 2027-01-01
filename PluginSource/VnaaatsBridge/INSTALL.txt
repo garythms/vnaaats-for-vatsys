@@ -112,3 +112,5 @@ reference assemblies. The zip's Labels.xml and Tracks.xml are the EuroScope-look
 
 Release Tag fix: the FDD's Release Tag now uses vatSys's own release (it tells the network to stop tracking), so the aircraft really is released. Before, it only changed vatSys's local copy.
 
+Highlight: the FDD's Highlight button selects the aircraft in vatSys and flashes its symbol white/yellow for 3 seconds (vatSys plugins cannot draw a circle).
+

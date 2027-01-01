@@ -527,7 +527,8 @@ namespace VnaaatsBridge
                 case "highlight":
                     if (track == null) { return Result.Fail(callsign + " has no track on the vatSys display"); }
                     MMI.SelectedTrack = track;
-                    return Result.Good("Selected " + callsign);
+                    Highlight.Start(callsign);
+                    return Result.Good("Selected " + callsign + " (symbol flashes white/yellow for " + Highlight.Seconds + " s)");
 
                 case "track":
                 case "takeover":

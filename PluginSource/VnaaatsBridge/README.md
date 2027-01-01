@@ -20,8 +20,14 @@ handling checked against the server's real command output; **not yet run inside 
 | Takeover (relief) | same as Track without level | aircraft becomes yours |
 | RCL message, plan and route edits | not supported yet (reported back as failed with that message) | |
 
-Also sent to the server: the aircraft you select in vatSys (the FDD follows it), the list of aircraft you track,
-and a copy of the plugin log (`remotelog=1`).
+Also sent to the server:
+* **Tracking changes** (every few seconds, whether they came from the FDD or were done by hand in vatSys): when you take
+  an aircraft, release it, or offer it to another controller, the plugin tells the server (`/TrackChange`) so the FDD shows
+  it as tracked by you. When you take an aircraft it also updates the server's flight record (level, Mach, SELCAL, tracked by):
+  the record is read back from the server first and everything else is sent unchanged, so the route and times are kept.
+  If the server has no record for the aircraft, only the tracking change is sent.
+* the aircraft you select in vatSys (the FDD follows it), the list of aircraft you track, and a copy of the plugin log
+  (`remotelog=1`).
 
 The manual test window (Windows > "vNAAATS Bridge test") shows the link status and the live log, and still has buttons
 to try each vatSys call by hand on the selected aircraft.
@@ -60,7 +66,8 @@ Result: `bin\Release\net472\VnaaatsBridge.dll`.
 
 ## Not done yet
 
-* The server is not told about flight plans or tracking changes made in vatSys itself (`OnFDRUpdate` is empty), so the
-  FDD will not show the aircraft as tracked until the server's own data says so.
+* Flight plan changes made inside vatSys (`OnFDRUpdate` is empty) are not sent to the server.
 * Contact Me and SELCAL only open vatSys's own window or menu (vatSys has no public "send" call for Contact Me).
 * Sending the RCL message to a pilot, flight plan and route edits.
+* A handoff offered in vatSys also makes the server send the pilot its CPDLC "contact" message (as it does for EuroScope):
+  on the sweatbox the aircraft is not on the real CPDLC network, so the server should simply find nobody to send to.

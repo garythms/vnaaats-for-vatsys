@@ -128,6 +128,13 @@ namespace VnaaatsBridge
         public static readonly ConcurrentDictionary<string, string> Selcal =
             new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
+        // What the FDD last asked for, used when the server is told about a change (callsign -> ...)
+        private static readonly ConcurrentDictionary<string, int[]> PendingTrack =
+            new ConcurrentDictionary<string, int[]>(StringComparer.OrdinalIgnoreCase);          // level, mach from the Track command
+        private static readonly ConcurrentDictionary<string, string> PendingFreq =
+            new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase);         // frequency from a Transfer command
+        private static Dictionary<string, TrackInfo> _trackSnap;
+
         public static DateTime LastPollOk = DateTime.MinValue;
         public static int Handled;
         public static int Failed;
@@ -288,6 +295,7 @@ namespace VnaaatsBridge
                     }
                     RunCommand(c);
                 }
+                SyncTracking();
             }
             catch (Exception ex)
             {
@@ -412,6 +420,10 @@ namespace VnaaatsBridge
                         }
                         string extra = "";
                         int level = (int?)args["level"] ?? 0;
+                        if (type == "track")
+                        {
+                            PendingTrack[callsign] = new[] { level, (int?)args["mach"] ?? 0 };
+                        }
                         if (type == "track" && level > 0)
                         {
                             SetCFL(fdr, -1, level * 100, false, false);
@@ -424,7 +436,7 @@ namespace VnaaatsBridge
                             extra += ", SELCAL " + sel + " noted";
                         }
                         return Result.Good((offered ? "Accepted the handoff" : mine ? "Already tracking" : "Asked vatSys to track") + " " + callsign + extra +
-                                           " (tracked by me now: " + fdr.IsTrackedByMe + ")");
+                                           " (tracked by me now: " + fdr.IsTrackedByMe + "). The FDD is updated within a few seconds.");
                     }
 
                 case "untrack":
@@ -442,6 +454,7 @@ namespace VnaaatsBridge
                             MMI.OpenHandoffMenu(fdr);
                             return Result.Fail("No sector with callsign " + target + " in this vatSys profile; the handoff menu was opened instead");
                         }
+                        PendingFreq[callsign] = (string)args["freq"] ?? "";
                         MMI.HandoffJurisdiction(fdr, to);
                         return Result.Good("Handoff of " + callsign + " to " + target + " (" + to.Name + ") started");
                     }
@@ -463,6 +476,173 @@ namespace VnaaatsBridge
                 default:
                     return Result.Fail("'" + type + "' is not supported by the vatSys test bridge yet");
             }
+        }
+
+        // ---- telling the server about tracking (like the EuroScope plugin) -----------------------------------
+
+        private sealed class TrackInfo
+        {
+            public string Callsign = "";
+            public bool Mine;
+            public string By = "";          // callsign of whoever tracks it ("" = nobody)
+            public string HandoffTo = "";   // controller I have offered it to
+            public int Level;               // cleared level in hundreds of feet (0 = none)
+            public string Key { get { return (Mine ? "1" : "0") + "|" + By + "|" + HandoffTo; } }
+        }
+
+        private static TrackInfo ToInfo(FDR f)
+        {
+            var i = new TrackInfo { Callsign = f.Callsign ?? "", Mine = f.IsTrackedByMe };
+            if (i.Mine)
+            {
+                i.By = Network.Callsign ?? "";
+                var hc = f.HandoffController;
+                i.HandoffTo = hc != null ? (hc.Callsign ?? "") : "";
+            }
+            else if (f.IsTracked && f.ControllingSector != null)
+            {
+                i.By = f.ControllingSector.Callsign ?? "";
+            }
+            i.Level = f.CFLUpper > 0 ? f.CFLUpper / 100 : 0;
+            return i;
+        }
+
+        private static List<TrackInfo> Snapshot()
+        {
+            List<TrackInfo> list = null;
+            var done = new ManualResetEvent(false);
+            MMI.InvokeOnGUI(() =>
+            {
+                try { list = GetFDRs.ToList().Select(ToInfo).ToList(); }
+                catch { }
+                finally { done.Set(); }
+            });
+            return done.WaitOne(5000) ? list : null;
+        }
+
+        /// <summary>
+        /// Compares who tracks each aircraft with last time and tells the server about changes that involve me:
+        /// I took it (flight record + /TrackChange), I released it, or I offered it to another controller (/TrackChange with handoffTo).
+        /// This is what makes the FDD show the aircraft as tracked by you, whether the change came from the FDD or was done in vatSys.
+        /// </summary>
+        private static void SyncTracking()
+        {
+            var now = Snapshot();
+            if (now == null)
+            {
+                return;
+            }
+            var first = _trackSnap == null;
+            var prev = _trackSnap ?? new Dictionary<string, TrackInfo>(StringComparer.OrdinalIgnoreCase);
+            var next = new Dictionary<string, TrackInfo>(StringComparer.OrdinalIgnoreCase);
+            foreach (TrackInfo i in now)
+            {
+                if (i.Callsign.Length == 0)
+                {
+                    continue;
+                }
+                next[i.Callsign] = i;
+                TrackInfo was;
+                bool known = prev.TryGetValue(i.Callsign, out was);
+                bool wasMine = known && was.Mine;
+                bool changed = !known ? i.Mine : (was.Key != i.Key);
+                if (!changed || !(i.Mine || wasMine))
+                {
+                    continue;
+                }
+                try
+                {
+                    ReportTracking(i, wasMine);
+                }
+                catch (Exception ex)
+                {
+                    Log("Could not tell the server about " + i.Callsign + ": " + ex.Message);
+                }
+            }
+            _trackSnap = next;
+        }
+
+        /// <summary>A field of the server's flight record as text for a query string (booleans as true/false).</summary>
+        private static string Low(JObject rec, string key)
+        {
+            JToken t = rec[key];
+            if (t == null || t.Type == JTokenType.Null)
+            {
+                return "";
+            }
+            return t.Type == JTokenType.Boolean ? ((bool)t ? "true" : "false") : t.ToString();
+        }
+
+        private static string Q(string v)
+        {
+            return Uri.EscapeDataString(v ?? "");
+        }
+
+        private static void ReportTracking(TrackInfo i, bool wasMine)
+        {
+            string me = Me();
+            if (i.Mine && !wasMine)
+            {
+                PostFlightRecord(i, me);
+            }
+            string freq;
+            PendingFreq.TryGetValue(i.Callsign, out freq);
+            string url = Url("/TrackChange",
+                "&callsign=" + Q(i.Callsign) +
+                "&trackedBy=" + Q(i.Mine ? me : i.By) +
+                "&trackedById=" + Q(i.Mine ? me : "") +
+                "&mine=" + (i.Mine ? "1" : "0") +
+                "&handoffTo=" + Q(i.HandoffTo) +
+                "&freq=" + Q(i.HandoffTo.Length > 0 ? freq : "") +
+                "&by=" + Q(me));
+            Get(url);
+            Log("Told the server: " + i.Callsign + (i.Mine ? (i.HandoffTo.Length > 0 ? " tracked by " + me + ", handoff offered to " + i.HandoffTo : " tracked by " + me)
+                                                           : wasMine ? " released by " + me + (i.By.Length > 0 ? " (now " + i.By + ")" : "") : ""));
+            if (!i.Mine || i.HandoffTo.Length == 0)
+            {
+                string dump;
+                PendingFreq.TryRemove(i.Callsign, out dump);
+            }
+        }
+
+        /// <summary>
+        /// Updates the server's flight record for an aircraft I have just taken: cleared level, Mach, SELCAL and who tracks it.
+        /// The record is first read back from the server and every other field is sent unchanged, so the route and times the
+        /// FDD already has are kept. If the server has no record for the aircraft nothing is sent.
+        /// </summary>
+        private static void PostFlightRecord(TrackInfo i, string me)
+        {
+            string body = Get(Url("/GetSingleFlightData", "&callsign=" + Q(i.Callsign)));
+            var arr = JArray.Parse(body);
+            var rec = arr.Count > 0 ? arr[0] as JObject : null;
+            if (rec == null)
+            {
+                Log("The server has no flight record for " + i.Callsign + " yet; only the tracking change was sent");
+                return;
+            }
+            int[] cmd;
+            PendingTrack.TryGetValue(i.Callsign, out cmd);
+            int level = cmd != null && cmd[0] > 0 ? cmd[0] : (i.Level > 0 ? i.Level : (int?)rec["assignedLevel"] ?? 0);
+            int mach = cmd != null && cmd[1] > 0 ? cmd[1] : (int?)rec["assignedMach"] ?? 0;
+            string sel;
+            if (!Selcal.TryGetValue(i.Callsign, out sel))
+            {
+                sel = (string)rec["selcal"] ?? "";
+            }
+            string url = Url("/UpdateFlightData",
+                "&callsign=" + Q(i.Callsign) + "&type=" + Q(Low(rec, "type")) +
+                "&level=" + level + "&mach=" + mach +
+                "&track=" + Q(Low(rec, "track")) + "&route=" + Q(Low(rec, "route")) + "&routeEtas=" + Q(Low(rec, "routeEtas")) +
+                "&departure=" + Q(Low(rec, "departure")) + "&arrival=" + Q(Low(rec, "arrival")) +
+                "&direction=" + Q(Low(rec, "direction")) + "&etd=" + Q(Low(rec, "etd")) + "&selcal=" + Q(sel) +
+                "&datalinkConnected=" + Q(Low(rec, "datalinkConnected")) + "&isEquipped=" + Q(Low(rec, "isEquipped")) +
+                "&state=" + Q(Low(rec, "state")) + "&relevant=true&targetMode=" + Q(Low(rec, "targetMode")) +
+                "&trackedBy=" + Q(me) + "&trackedById=" + Q(me) + "&by=" + Q(me));
+            Get(url);
+            int[] gone;
+            PendingTrack.TryRemove(i.Callsign, out gone);
+            Log("Updated the server's flight record for " + i.Callsign + ": level " + (level > 0 ? "FL" + level : "none") +
+                ", Mach " + (mach > 0 ? "." + mach : "none") + (sel.Length > 0 ? ", SELCAL " + sel : ""));
         }
 
         // ---- reports to the server ------------------------------------------------------------------------

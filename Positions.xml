@@ -19,7 +19,8 @@
     <Maps>
       <Map Name="GEO" />
       <Map Name="FIR/FIR" />
-      <Map Name="FIR/SECT" />	
+      <Map Name="FIR/SECT" />
+      <Map Name="FIR/Transfer Lines" />	
       <Map Name="Tracks and Airways/Tango Routes"/>
       <Map Name="Tracks and Airways/Concord Routes"/>"
     </Maps>
@@ -52,6 +53,7 @@
       <Map Name="GEO" />
       <Map Name="FIR/FIR" />
       <Map Name="FIR/SECT" />
+      <Map Name="FIR/Transfer Lines" />
       <Map Name="Tracks and Airways/Concord Routes"/>"
     </Maps>
     <Strips Mode="State" Sort="Alpha">
@@ -83,6 +85,7 @@
       <Map Name="GEO" />
       <Map Name="FIR/FIR" />
       <Map Name="FIR/SECT" />
+      <Map Name="FIR/Transfer Lines" />
       <Map Name="Tracks and Airways/Tango Routes"/>
       <Map Name="Tracks and Airways/Concord Routes"/>"
     </Maps>

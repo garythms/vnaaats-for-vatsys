@@ -11,206 +11,199 @@
 			</Figure>	
 		</PathGeometry>
 	</TrackSymbol>
-	<!-- Special Code 2 Diamond -->
+	<!-- EuroScope jet: solid = tracked (squawk 2000) -->
 	<TrackSymbol Type="ModeA" SpecialCode="2000" RotateToTrack="True" StrokeWidth="0">
 		<PathGeometry>
 			<Figure Start="0,-8" FigureBegin="Filled" FigureEnd="Closed">
-				<Line>-1.5,-6</Line>
-				<Line>-1.5,-1.5</Line>
-				<Line>-9,3</Line>
-				<Line>-9,5</Line>
-				<Line>-1.5,3</Line>
-				<Line>-1.5,7</Line>
+				<Line>-1,-7</Line>
+				<Line>-1,-2</Line>
+				<Line>-8,3</Line>
+				<Line>-8,4</Line>
+				<Line>-1,2</Line>
+				<Line>-1,7</Line>
+				<Line>-4,9</Line>
 				<Line>-4,10</Line>
-				<Line>-4,11</Line>
 				<Line>0,9</Line>
-				<Line>4,11</Line>
 				<Line>4,10</Line>
-				<Line>1.5,7</Line>				
-				<Line>1.5,3</Line>
-				<Line>9,5</Line>
-				<Line>9,3</Line>
-				<Line>1.5,-1.5</Line>
-				<Line>1.5,-6</Line>				
+				<Line>4,9</Line>
+				<Line>1,7</Line>
+				<Line>1,2</Line>
+				<Line>8,4</Line>
+				<Line>8,3</Line>
+				<Line>1,-2</Line>
+				<Line>1,-7</Line>
 			</Figure>
-		</PathGeometry>	
+		</PathGeometry>
 	</TrackSymbol>
-	<TrackSymbol Type="ModeA" RotateToTrack="True" StrokeWidth="1">
-		<PathGeometry>
-			<Figure Start="8.8,-4" FigureBegin="Hollow" FigureEnd="Closed">
-				<Line>4, -8.8</Line>
-				<Line>-4, -8.8</Line>
-				<Line>-8.8, -4</Line>
-				<Line>-8.8, 4</Line>
-				<Line>-4, 8.8</Line>
-				<Line>4, 8.8</Line>
-				<Line>8.8, 4</Line>
-			</Figure>
-		</PathGeometry>		
-	</TrackSymbol>
-	
-	<!-- SSR Astrix -->		
-	<TrackSymbol Type="ModeS" RotateToTrack="True" StrokeWidth="0.5">
+	<!-- EuroScope jet: outline -->
+	<TrackSymbol Type="ModeA" RotateToTrack="True" StrokeWidth="1.5">
 		<PathGeometry>
 			<Figure Start="0,-8" FigureBegin="Hollow" FigureEnd="Closed">
-				<Line>-1.5,-6</Line>
-				<Line>-1.5,-1.5</Line>
-				<Line>-9,3</Line>
-				<Line>-9,5</Line>
-				<Line>-1.5,3</Line>
-				<Line>-1.5,7</Line>
+				<Line>-1,-7</Line>
+				<Line>-1,-2</Line>
+				<Line>-8,3</Line>
+				<Line>-8,4</Line>
+				<Line>-1,2</Line>
+				<Line>-1,7</Line>
+				<Line>-4,9</Line>
 				<Line>-4,10</Line>
-				<Line>-4,11</Line>
 				<Line>0,9</Line>
-				<Line>4,11</Line>
 				<Line>4,10</Line>
-				<Line>1.5,7</Line>				
-				<Line>1.5,3</Line>
-				<Line>9,5</Line>
-				<Line>9,3</Line>
-				<Line>1.5,-1.5</Line>
-				<Line>1.5,-6</Line>				
+				<Line>4,9</Line>
+				<Line>1,7</Line>
+				<Line>1,2</Line>
+				<Line>8,4</Line>
+				<Line>8,3</Line>
+				<Line>1,-2</Line>
+				<Line>1,-7</Line>
 			</Figure>
-			<Figure Start="-9,3" FigureBegin="Hollow" FigureEnd="Open">
-				<Line>0,1</Line>
-				<Line>9,3</Line>				
-			</Figure>	
-			<Figure Start="0,-8" FigureBegin="Hollow" FigureEnd="Open">
-				<Line>0,9</Line>				
-			</Figure>			
-		</PathGeometry>	
+		</PathGeometry>
+	</TrackSymbol>
+	
+	<!-- EuroScope jet: outline -->
+	<TrackSymbol Type="ModeS" RotateToTrack="True" StrokeWidth="1.5">
+		<PathGeometry>
+			<Figure Start="0,-8" FigureBegin="Hollow" FigureEnd="Closed">
+				<Line>-1,-7</Line>
+				<Line>-1,-2</Line>
+				<Line>-8,3</Line>
+				<Line>-8,4</Line>
+				<Line>-1,2</Line>
+				<Line>-1,7</Line>
+				<Line>-4,9</Line>
+				<Line>-4,10</Line>
+				<Line>0,9</Line>
+				<Line>4,10</Line>
+				<Line>4,9</Line>
+				<Line>1,7</Line>
+				<Line>1,2</Line>
+				<Line>8,4</Line>
+				<Line>8,3</Line>
+				<Line>1,-2</Line>
+				<Line>1,-7</Line>
+			</Figure>
+		</PathGeometry>
 	</TrackSymbol>	
+	<!-- EuroScope jet: solid = tracked (squawk 2000) -->
 	<TrackSymbol Type="ModeS" SpecialCode="2000" RotateToTrack="True" StrokeWidth="0">
 		<PathGeometry>
 			<Figure Start="0,-8" FigureBegin="Filled" FigureEnd="Closed">
-				<Line>-1.5,-6</Line>
-				<Line>-1.5,-1.5</Line>
-				<Line>-9,3</Line>
-				<Line>-9,5</Line>
-				<Line>-1.5,3</Line>
-				<Line>-1.5,7</Line>
+				<Line>-1,-7</Line>
+				<Line>-1,-2</Line>
+				<Line>-8,3</Line>
+				<Line>-8,4</Line>
+				<Line>-1,2</Line>
+				<Line>-1,7</Line>
+				<Line>-4,9</Line>
 				<Line>-4,10</Line>
-				<Line>-4,11</Line>
 				<Line>0,9</Line>
-				<Line>4,11</Line>
 				<Line>4,10</Line>
-				<Line>1.5,7</Line>				
-				<Line>1.5,3</Line>
-				<Line>9,5</Line>
-				<Line>9,3</Line>
-				<Line>1.5,-1.5</Line>
-				<Line>1.5,-6</Line>				
-			</Figure>			
-		</PathGeometry>	
+				<Line>4,9</Line>
+				<Line>1,7</Line>
+				<Line>1,2</Line>
+				<Line>8,4</Line>
+				<Line>8,3</Line>
+				<Line>1,-2</Line>
+				<Line>1,-7</Line>
+			</Figure>
+		</PathGeometry>
 	</TrackSymbol>	
-	<TrackSymbol Type="ADSC" RotateToTrack="True" StrokeWidth="0.5">
+	<!-- EuroScope jet: outline -->
+	<TrackSymbol Type="ADSC" RotateToTrack="True" StrokeWidth="1.5">
 		<PathGeometry>
 			<Figure Start="0,-8" FigureBegin="Hollow" FigureEnd="Closed">
-				<Line>-1.5,-6</Line>
-				<Line>-1.5,-1.5</Line>
-				<Line>-9,3</Line>
-				<Line>-9,5</Line>
-				<Line>-1.5,3</Line>
-				<Line>-1.5,7</Line>
+				<Line>-1,-7</Line>
+				<Line>-1,-2</Line>
+				<Line>-8,3</Line>
+				<Line>-8,4</Line>
+				<Line>-1,2</Line>
+				<Line>-1,7</Line>
+				<Line>-4,9</Line>
 				<Line>-4,10</Line>
-				<Line>-4,11</Line>
 				<Line>0,9</Line>
-				<Line>4,11</Line>
 				<Line>4,10</Line>
-				<Line>1.5,7</Line>				
-				<Line>1.5,3</Line>
-				<Line>9,5</Line>
-				<Line>9,3</Line>
-				<Line>1.5,-1.5</Line>
-				<Line>1.5,-6</Line>				
+				<Line>4,9</Line>
+				<Line>1,7</Line>
+				<Line>1,2</Line>
+				<Line>8,4</Line>
+				<Line>8,3</Line>
+				<Line>1,-2</Line>
+				<Line>1,-7</Line>
 			</Figure>
-			<Figure Start="-9,3" FigureBegin="Hollow" FigureEnd="Open">
-				<Line>0,1</Line>
-				<Line>9,3</Line>				
-			</Figure>	
-			<Figure Start="0,-8" FigureBegin="Hollow" FigureEnd="Open">
-				<Line>0,9</Line>				
-			</Figure>			
-		</PathGeometry>	
+		</PathGeometry>
 	</TrackSymbol>	
+	<!-- EuroScope jet: solid = tracked (squawk 2000) -->
 	<TrackSymbol Type="ADSC" SpecialCode="2000" RotateToTrack="True" StrokeWidth="0">
 		<PathGeometry>
 			<Figure Start="0,-8" FigureBegin="Filled" FigureEnd="Closed">
-				<Line>-1.5,-6</Line>
-				<Line>-1.5,-1.5</Line>
-				<Line>-9,3</Line>
-				<Line>-9,5</Line>
-				<Line>-1.5,3</Line>
-				<Line>-1.5,7</Line>
+				<Line>-1,-7</Line>
+				<Line>-1,-2</Line>
+				<Line>-8,3</Line>
+				<Line>-8,4</Line>
+				<Line>-1,2</Line>
+				<Line>-1,7</Line>
+				<Line>-4,9</Line>
 				<Line>-4,10</Line>
-				<Line>-4,11</Line>
 				<Line>0,9</Line>
-				<Line>4,11</Line>
 				<Line>4,10</Line>
-				<Line>1.5,7</Line>				
-				<Line>1.5,3</Line>
-				<Line>9,5</Line>
-				<Line>9,3</Line>
-				<Line>1.5,-1.5</Line>
-				<Line>1.5,-6</Line>				
+				<Line>4,9</Line>
+				<Line>1,7</Line>
+				<Line>1,2</Line>
+				<Line>8,4</Line>
+				<Line>8,3</Line>
+				<Line>1,-2</Line>
+				<Line>1,-7</Line>
 			</Figure>
 		</PathGeometry>
 	</TrackSymbol>	
 
-	<!-- ADSB Line in Diamond -->
-	<TrackSymbol Type="ADSB" RotateToTrack="True" StrokeWidth="0.5">
+	<!-- EuroScope jet: outline -->
+	<TrackSymbol Type="ADSB" RotateToTrack="True" StrokeWidth="1.5">
 		<PathGeometry>
 			<Figure Start="0,-8" FigureBegin="Hollow" FigureEnd="Closed">
-				<Line>-1.5,-6</Line>
-				<Line>-1.5,-1.5</Line>
-				<Line>-9,3</Line>
-				<Line>-9,5</Line>
-				<Line>-1.5,3</Line>
-				<Line>-1.5,7</Line>
+				<Line>-1,-7</Line>
+				<Line>-1,-2</Line>
+				<Line>-8,3</Line>
+				<Line>-8,4</Line>
+				<Line>-1,2</Line>
+				<Line>-1,7</Line>
+				<Line>-4,9</Line>
 				<Line>-4,10</Line>
-				<Line>-4,11</Line>
 				<Line>0,9</Line>
-				<Line>4,11</Line>
 				<Line>4,10</Line>
-				<Line>1.5,7</Line>				
-				<Line>1.5,3</Line>
-				<Line>9,5</Line>
-				<Line>9,3</Line>
-				<Line>1.5,-1.5</Line>
-				<Line>1.5,-6</Line>				
+				<Line>4,9</Line>
+				<Line>1,7</Line>
+				<Line>1,2</Line>
+				<Line>8,4</Line>
+				<Line>8,3</Line>
+				<Line>1,-2</Line>
+				<Line>1,-7</Line>
 			</Figure>
-			<Figure Start="-9,3" FigureBegin="Hollow" FigureEnd="Open">
-				<Line>0,1</Line>
-				<Line>9,3</Line>				
-			</Figure>	
-			<Figure Start="0,-8" FigureBegin="Hollow" FigureEnd="Open">
-				<Line>0,9</Line>				
-			</Figure>			
-		</PathGeometry>		
+		</PathGeometry>
 	</TrackSymbol>
 	
-	<!--ADSB Solid Plane-->
+	<!-- EuroScope jet: solid = tracked (squawk 2000) -->
 	<TrackSymbol Type="ADSB" SpecialCode="2000" RotateToTrack="True" StrokeWidth="0">
 		<PathGeometry>
 			<Figure Start="0,-8" FigureBegin="Filled" FigureEnd="Closed">
-				<Line>-1.5,-6</Line>
-				<Line>-1.5,-1.5</Line>
-				<Line>-9,3</Line>
-				<Line>-9,5</Line>
-				<Line>-1.5,3</Line>
-				<Line>-1.5,7</Line>
+				<Line>-1,-7</Line>
+				<Line>-1,-2</Line>
+				<Line>-8,3</Line>
+				<Line>-8,4</Line>
+				<Line>-1,2</Line>
+				<Line>-1,7</Line>
+				<Line>-4,9</Line>
 				<Line>-4,10</Line>
-				<Line>-4,11</Line>
 				<Line>0,9</Line>
-				<Line>4,11</Line>
 				<Line>4,10</Line>
-				<Line>1.5,7</Line>				
-				<Line>1.5,3</Line>
-				<Line>9,5</Line>
-				<Line>9,3</Line>
-				<Line>1.5,-1.5</Line>
-				<Line>1.5,-6</Line>			
-			</Figure>			
+				<Line>4,9</Line>
+				<Line>1,7</Line>
+				<Line>1,2</Line>
+				<Line>8,4</Line>
+				<Line>8,3</Line>
+				<Line>1,-2</Line>
+				<Line>1,-7</Line>
+			</Figure>
 		</PathGeometry>
 	</TrackSymbol>
 	

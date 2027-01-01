@@ -100,3 +100,9 @@ Version 0.11:
 * Transfer lines map (Shannon and GOTA lines): the profile files in this zip are Maps\FIR\Transfer Lines.xml, Positions.xml (lists it) and Colours.xml (adds its violet colour).
   Copy all three (and Maps\Tracks and Airways\Current NAT Tracks.xml) into the profile folder, restart vatSys, and look under Maps > FIR > Transfer Lines. If the profile is later updated from
   GitHub, vatSys replaces these files with the published ones, so copy them again until they are published.
+
+If vatSys says "Could not load plugin ... VnaaatsBridge.dll" (running_log.txt: "An attempt was made to load an assembly from a network location"):
+Windows has marked the downloaded files as coming from the internet and .NET refuses to load them. Unblock them: right-click the zip BEFORE extracting it > Properties > tick Unblock > OK,
+or for files already copied, right-click each .dll > Properties > Unblock. Or in PowerShell (Windows):
+  Get-ChildItem -Recurse "$env:USERPROFILE\OneDrive\Documents\vatSys Files\Profiles\NAT\Plugins" | Unblock-File
+(change the path if your Documents folder is not in OneDrive). Then restart vatSys. Do this again after copying each new version.

@@ -1,0 +1,128 @@
+using System;
+using System.Collections.Concurrent;
+using System.ComponentModel.Composition;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Windows.Forms;
+using vatsys;
+using vatsys.Plugin;
+using static vatsys.FDP2;
+using static vatsys.RDP;
+
+namespace VnaaatsBridge
+{
+    /// <summary>
+    /// vNAAATS Bridge - TEST plugin.
+    ///
+    /// Purpose: prove on a real vatSys install that a plugin can do the things the vNAAATS FDD will
+    /// later ask for (set cleared level, take/hand off a track, open Contact Me / SELCAL, show a status
+    /// tag on the label). Nothing here talks to the vNAAATS server or to the network: every action
+    /// is started by a button click in the test window, on the aircraft selected in vatSys.
+    ///
+    /// Open it from the vatSys menu bar: Windows > "vNAAATS Bridge test".
+    /// </summary>
+    [Export(typeof(IPlugin))]
+    public class Plugin : IPlugin, ILabelPlugin
+    {
+        public string Name => "vNAAATS Bridge (test)";
+
+        // Label item type names. They must also appear as <Item Type="..."/> lines in the profile's Labels.xml.
+        public const string StatusItem = "VNAAATS_Status";
+        public const string SelcalItem = "VNAAATS_Selcal";
+
+        private static readonly Regex SelcalRegex = new Regex(@"\bSEL/(\w{4})\b", RegexOptions.Compiled);
+
+        /// <summary>Status text per callsign, shown by the VNAAATS_Status label item (test data set from the window).</summary>
+        internal static readonly ConcurrentDictionary<string, string> Status =
+            new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        private static CustomToolStripMenuItem _menu;
+        private static TestWindow _window;
+
+        public Plugin()
+        {
+            _menu = new CustomToolStripMenuItem(
+                CustomToolStripMenuItemWindowType.Main,
+                CustomToolStripMenuItemCategory.Windows,
+                new ToolStripMenuItem("vNAAATS Bridge test"));
+            _menu.Item.Click += (s, e) => ShowWindow();
+            MMI.AddCustomMenuItem(_menu);
+        }
+
+        internal static void ShowWindow()
+        {
+            MMI.InvokeOnGUI(() =>
+            {
+                if (_window == null || _window.IsDisposed)
+                {
+                    _window = new TestWindow();
+                }
+                _window.Show();
+                _window.BringToFront();
+            });
+        }
+
+        // ---- IPlugin -------------------------------------------------------------------------------------
+
+        public void OnFDRUpdate(FDR updated)
+        {
+            // Later: send changes (e.g. new cleared level set in vatSys) back to the vNAAATS server.
+        }
+
+        public void OnRadarTrackUpdate(RadarTrack updated)
+        {
+        }
+
+        // ---- ILabelPlugin --------------------------------------------------------------------------------
+
+        public CustomLabelItem GetCustomLabelItem(string itemType, Track track, FDR flightDataRecord, RadarTrack radarTrack)
+        {
+            if (flightDataRecord == null)
+            {
+                return null;
+            }
+
+            switch (itemType)
+            {
+                case StatusItem:
+                    string text;
+                    if (!Status.TryGetValue(flightDataRecord.Callsign, out text) || string.IsNullOrEmpty(text))
+                    {
+                        return null;
+                    }
+                    return new CustomLabelItem()
+                    {
+                        Text = text,
+                        Border = BorderFlags.None,
+                        ForeColourIdentity = Colours.Identities.State,
+                    };
+
+                case SelcalItem:
+                    var m = SelcalRegex.Match(flightDataRecord.Remarks ?? "");
+                    if (!m.Success)
+                    {
+                        return null;
+                    }
+                    return new CustomLabelItem()
+                    {
+                        Text = m.Groups[1].Value,
+                        Border = BorderFlags.None,
+                        ForeColourIdentity = Colours.Identities.Default,
+                    };
+            }
+
+            return null;
+        }
+
+        // Returning null keeps vatSys's own track colours.
+        public CustomColour SelectASDTrackColour(Track track)
+        {
+            return null;
+        }
+
+        public CustomColour SelectGroundTrackColour(Track track)
+        {
+            return null;
+        }
+    }
+}

@@ -387,7 +387,7 @@
   </Colour>   
   <Colour id="Custom">
 		<Use>Transfer lines (Shannon, GOTA)</Use>
-		<Name>Violet</Name>
+		<Name>TransferViolet</Name>
 		<R>238</R>
 		<G>130</G>
 		<B>238</B>

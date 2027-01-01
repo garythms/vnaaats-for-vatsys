@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Maps>
   <!-- Shannon transfer line and GOTA line, drawn from the SHANNON_TRANS and GOTA boundaries in Volumes.xml -->
-  <Map Type="Local_Private" Name="Transfer Lines" CustomColourName="Violet" Priority="1">
+  <Map Type="Local_Private" Name="Transfer Lines" CustomColourName="TransferViolet" Priority="1">
     <Line Name="SHANNON" Pattern="Solid" Width="1.5">+483144.000-0075943.000/+483400.000-0084500.000</Line>
     <Line Name="SHANNON" Pattern="Solid" Width="1.5">+483400.000-0084500.000/+485019.000-0115940.000</Line>
     <Line Name="SHANNON" Pattern="Solid" Width="1.5">+485019.000-0115940.000/+490000.000-0140000.000</Line>

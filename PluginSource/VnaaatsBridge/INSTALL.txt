@@ -106,3 +106,6 @@ Windows has marked the downloaded files as coming from the internet and .NET ref
 or for files already copied, right-click each .dll > Properties > Unblock. Or in PowerShell (Windows):
   Get-ChildItem -Recurse "$env:USERPROFILE\OneDrive\Documents\vatSys Files\Profiles\NAT\Plugins" | Unblock-File
 (change the path if your Documents folder is not in OneDrive). Then restart vatSys. Do this again after copying each new version.
+
+0.11 rebuild note: the first 0.11 DLL was built against the wrong .NET and vatSys said "Method not found: String.TrimEnd(Char)" (composition error). This zip's VnaaatsBridge.dll is built against the .NET Framework 4.7.2
+reference assemblies. The zip's Labels.xml and Tracks.xml are the EuroScope-look versions (see the 0.7-0.10 notes above): copy them too (keep your old ones as .old).

@@ -66,8 +66,17 @@ Result: `bin\Release\net472\VnaaatsBridge.dll`.
 
 ## Not done yet
 
-* Flight plan changes made inside vatSys (`OnFDRUpdate` is empty) are not sent to the server.
+* Of the flight plan changes made inside vatSys, only the **cleared level** and the **SELCAL** (`SEL/xxxx` in the remarks)
+  are sent to the server, for aircraft you track. A **route** change is not: the server keeps the route as a list of fixes
+  with an estimate for each, and turning vatSys's route into that list needs to be checked against what vatSys really
+  reports, so it waits for the first live test results.
 * Contact Me and SELCAL only open vatSys's own window or menu (vatSys has no public "send" call for Contact Me).
-* Sending the RCL message to a pilot, flight plan and route edits.
-* A handoff offered in vatSys also makes the server send the pilot its CPDLC "contact" message (as it does for EuroScope):
-  on the sweatbox the aircraft is not on the real CPDLC network, so the server should simply find nobody to send to.
+* Sending the RCL message to a pilot, and flight plan edits from the FDD.
+* A handoff offered in vatSys also makes the server send the pilot its CPDLC "contact" message (as it does for EuroScope).
+  On the sweatbox the aircraft is not on the real CPDLC network, so the server should simply find nobody to send to;
+  on the live network it will reach real pilots.
+
+## Stopping it
+
+Tick "Pause the bridge" in the test window to stop it collecting commands and sending anything, or remove the dll from the
+`Plugins` folder and restart vatSys.

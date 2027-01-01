@@ -30,7 +30,7 @@ namespace VnaaatsBridge
         public TestWindow()
         {
             Text = "vNAAATS Bridge - test";
-            Size = new Size(640, 600);
+            Size = new Size(640, 620);
             StartPosition = FormStartPosition.CenterScreen;
             TopMost = true;
 
@@ -53,7 +53,11 @@ namespace VnaaatsBridge
             Bridge.LogLine += OnBridgeLog;
             _link.Text = Bridge.StatusText();
 
-            int y = 84;
+            var pause = new CheckBox { Left = 10, Top = 78, Width = 600, Height = 20, Text = "Pause the bridge (nothing is collected from or sent to the server)" };
+            pause.CheckedChanged += (s, e) => { Bridge.Paused = pause.Checked; Bridge.Log(pause.Checked ? "Bridge PAUSED" : "Bridge resumed"); };
+            Controls.Add(pause);
+
+            int y = 104;
             AddButton("1. Show selected aircraft", 10, y, ShowSelected);
             AddButton("Poll server now", 200, y, (s, e) => Bridge.PollNow());
             AddButton("Clear log", 370, y, (s, e) => _log.Clear());

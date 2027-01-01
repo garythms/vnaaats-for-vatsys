@@ -106,7 +106,7 @@ namespace VnaaatsBridge
     /// </summary>
     internal static class Bridge
     {
-        public const string Version = "0.1-vatsys-test";
+        public const string Version = "0.3-live-test";
 
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
         private static Timer _poll;
@@ -135,6 +135,12 @@ namespace VnaaatsBridge
             new ConcurrentDictionary<string, string>(StringComparer.OrdinalIgnoreCase);         // frequency from a Transfer command
         private static Dictionary<string, TrackInfo> _trackSnap;
 
+        /// <summary>When true the bridge collects no commands and sends nothing (the test window has a switch for it).</summary>
+        public static volatile bool Paused;
+
+        private static readonly Dictionary<string, string> Posted = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);   // what the server's record last got from us (level|selcal)
+        private static readonly System.Text.RegularExpressions.Regex SelcalRx = new System.Text.RegularExpressions.Regex(@"\bSEL/(\w{4})\b");
+
         public static DateTime LastPollOk = DateTime.MinValue;
         public static int Handled;
         public static int Failed;
@@ -151,7 +157,8 @@ namespace VnaaatsBridge
         public static string StatusText()
         {
             string me = Me();
-            return "Config: " + (string.IsNullOrEmpty(Config.Problem) ? "ok" : Config.Problem) +
+            return (Paused ? "PAUSED - nothing is collected or sent   |   " : "") + "Server: " + Config.Server +
+                   "   |   Config: " + (string.IsNullOrEmpty(Config.Problem) ? "ok" : Config.Problem) +
                    "   |   vatSys network: " + (Network.IsConnected ? "connected as " + Network.Callsign : "not connected") +
                    "   |   position polled: " + (me.Length == 0 ? "none" : me) +
                    "   |   last good poll: " + (LastPollOk == DateTime.MinValue ? "never" : LastPollOk.ToString("HH:mm:ss") + "Z") +
@@ -271,6 +278,11 @@ namespace VnaaatsBridge
             }
             try
             {
+                if (Paused)
+                {
+                    Notice("Paused: not collecting commands.");
+                    return;
+                }
                 if (Config.Problem.Length > 0)
                 {
                     Notice("Not polling: " + Config.Problem);
@@ -487,6 +499,7 @@ namespace VnaaatsBridge
             public string By = "";          // callsign of whoever tracks it ("" = nobody)
             public string HandoffTo = "";   // controller I have offered it to
             public int Level;               // cleared level in hundreds of feet (0 = none)
+            public string Selcal = "";      // SEL/xxxx from the flight plan remarks
             public string Key { get { return (Mine ? "1" : "0") + "|" + By + "|" + HandoffTo; } }
         }
 
@@ -504,6 +517,8 @@ namespace VnaaatsBridge
                 i.By = f.ControllingSector.Callsign ?? "";
             }
             i.Level = f.CFLUpper > 0 ? f.CFLUpper / 100 : 0;
+            var m = SelcalRx.Match(f.Remarks ?? "");
+            i.Selcal = m.Success ? m.Groups[1].Value.ToUpperInvariant() : "";
             return i;
         }
 
@@ -546,13 +561,25 @@ namespace VnaaatsBridge
                 bool known = prev.TryGetValue(i.Callsign, out was);
                 bool wasMine = known && was.Mine;
                 bool changed = !known ? i.Mine : (was.Key != i.Key);
-                if (!changed || !(i.Mine || wasMine))
-                {
-                    continue;
-                }
                 try
                 {
-                    ReportTracking(i, wasMine);
+                    if (changed && (i.Mine || wasMine))
+                    {
+                        ReportTracking(i, wasMine);
+                    }
+                    else if (i.Mine && known && wasMine)
+                    {
+                        // still mine: send a level or SELCAL change made in vatSys (by hand, or by an FDD command)
+                        string have;
+                        if (!Posted.TryGetValue(i.Callsign, out have) || have != PostKey(i))
+                        {
+                            PostFlightRecord(i, Me());
+                        }
+                    }
+                    if (!i.Mine)
+                    {
+                        Posted.Remove(i.Callsign);
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -571,6 +598,16 @@ namespace VnaaatsBridge
                 return "";
             }
             return t.Type == JTokenType.Boolean ? ((bool)t ? "true" : "false") : t.ToString();
+        }
+
+        private static string PostKey(TrackInfo i)
+        {
+            string sel;
+            if (!Selcal.TryGetValue(i.Callsign, out sel) || sel.Length != 4)
+            {
+                sel = i.Selcal;
+            }
+            return i.Level + "|" + sel;
         }
 
         private static string Q(string v)
@@ -617,6 +654,7 @@ namespace VnaaatsBridge
             var rec = arr.Count > 0 ? arr[0] as JObject : null;
             if (rec == null)
             {
+                Posted[i.Callsign] = PostKey(i);
                 Log("The server has no flight record for " + i.Callsign + " yet; only the tracking change was sent");
                 return;
             }
@@ -625,9 +663,9 @@ namespace VnaaatsBridge
             int level = cmd != null && cmd[0] > 0 ? cmd[0] : (i.Level > 0 ? i.Level : (int?)rec["assignedLevel"] ?? 0);
             int mach = cmd != null && cmd[1] > 0 ? cmd[1] : (int?)rec["assignedMach"] ?? 0;
             string sel;
-            if (!Selcal.TryGetValue(i.Callsign, out sel))
+            if (!Selcal.TryGetValue(i.Callsign, out sel) || sel.Length != 4)
             {
-                sel = (string)rec["selcal"] ?? "";
+                sel = i.Selcal.Length == 4 ? i.Selcal : ((string)rec["selcal"] ?? "");
             }
             string url = Url("/UpdateFlightData",
                 "&callsign=" + Q(i.Callsign) + "&type=" + Q(Low(rec, "type")) +
@@ -641,6 +679,7 @@ namespace VnaaatsBridge
             Get(url);
             int[] gone;
             PendingTrack.TryRemove(i.Callsign, out gone);
+            Posted[i.Callsign] = PostKey(i);
             Log("Updated the server's flight record for " + i.Callsign + ": level " + (level > 0 ? "FL" + level : "none") +
                 ", Mach " + (mach > 0 ? "." + mach : "none") + (sel.Length > 0 ? ", SELCAL " + sel : ""));
         }
@@ -651,7 +690,7 @@ namespace VnaaatsBridge
         {
             try
             {
-                if (Config.Problem.Length > 0 || Me().Length == 0)
+                if (Paused || Config.Problem.Length > 0 || Me().Length == 0)
                 {
                     return;
                 }
@@ -689,7 +728,7 @@ namespace VnaaatsBridge
             }
             try
             {
-                if (Config.Problem.Length == 0 && Me().Length > 0)
+                if (!Paused && Config.Problem.Length == 0 && Me().Length > 0)
                 {
                     // which aircraft this controller is tracking (read on vatSys's own thread)
                     string list = "";
@@ -725,7 +764,7 @@ namespace VnaaatsBridge
 
         private static void SendLog()
         {
-            if (!Config.RemoteLog || Config.Problem.Length > 0)
+            if (Paused || !Config.RemoteLog || Config.Problem.Length > 0)
             {
                 return;
             }

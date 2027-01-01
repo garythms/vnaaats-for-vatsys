@@ -1,0 +1,25 @@
+vNAAATS Bridge for vatSys - live test, version 0.3
+===================================================
+
+What it does: lets the vNAAATS FDD (vnaaats.com) control vatSys - Track, Untrack, Transfer, SELCAL, Contact Me, Highlight -
+and tells the server about tracking, cleared level and SELCAL changes so the FDD stays in step. Not yet run inside vatSys.
+
+Install (Windows, vatSys closed)
+1. Copy VnaaatsBridge.dll into   Documents\vatSys Files\Profiles\<your profile>\Plugins\
+2. In the same folder copy  vnaaats-bridge.cfg.example  to  vnaaats-bridge.cfg  and replace PASTE_YOUR_PLUGIN_KEY_HERE with
+   your own plugin key (the  key=  value from the EuroScope plugin's vnaaats.cfg). Do not share this file.
+3. Optional, to show a status tag and the SELCAL on the aircraft label, add these two lines inside a <DataLine> of the
+   profile's Labels.xml:
+       <Item Type="VNAAATS_Status" />
+       <Item Type="VNAAATS_Selcal" />
+4. Start vatSys and connect. Menu bar: Windows > "vNAAATS Bridge test" shows the link status and a live log.
+
+Use
+* Log in to the FDD on the same position you are connected to in vatSys (or put  me=CZQO_FSS  in the cfg).
+* Press the FDD's Track / Transfer / SELCAL / Contact Me buttons. Each result appears in the test window log.
+* Do NOT run EuroScope on the same position at the same time.
+* Tracking, handoff and Contact Me in vatSys on the real VATSIM network reach real pilots and controllers.
+* "Pause the bridge" in the window stops everything at once. Removing the dll and restarting vatSys removes the plugin.
+
+Report back: the log lines (especially FAILED ones). They are also saved in vnaaats-bridge.log next to the dll and, unless
+remotelog=0, copied to the server.

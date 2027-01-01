@@ -89,6 +89,24 @@ namespace VnaaatsBridge
             }
         }
 
+        /// <summary>Text on the controller's transmitting frequencies (vatSys's public SendRadioMessage), addressed to the pilot by callsign.</summary>
+        public static Result SendOnFrequency(string callsign, string text)
+        {
+            if (!Enabled) { return Result.Fail("chat=off in vnaaats-bridge.cfg"); }
+            text = (text ?? "").Trim();
+            if (text.Length == 0) { return Result.Fail("there is no message text"); }
+            try
+            {
+                if (!Network.IsConnected) { return Result.Fail("vatSys is not connected to VATSIM"); }
+                Network.SendRadioMessage(callsign + ", " + text);
+                return Result.Good("Sent on frequency (your transmitting frequencies in vatSys): " + callsign + ", " + text);
+            }
+            catch (Exception ex)
+            {
+                return Result.Fail(ex.GetType().Name + ": " + ex.Message);
+            }
+        }
+
         private static bool IsPilotOnline(string callsign)
         {
             try

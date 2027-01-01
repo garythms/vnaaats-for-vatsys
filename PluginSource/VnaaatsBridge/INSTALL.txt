@@ -54,6 +54,8 @@ Version 0.9 - pilot chat:
 * Private messages and frequency text from pilots are passed to the server, so the FDD strip can flash and keep the conversation. Only text from pilots who
   are online is passed on; controller-to-controller chat is not. The server keeps it for 3 days.
 * The FDD Contact Me button still opens vatSys's own Contact Me menu (pick the frequency). Replies from the strip's chat panel send 'Please contact me on <frequency>'.
+* Frequency text: a pilot's text on a frequency reaches the FDD only if that frequency is loaded in your vatSys (vatSys ignores text on others). The panel's
+  'Reply: privately / on frequency' switch answers on your transmitting frequencies as 'BAW123, <text>' (default: on frequency when the pilot wrote on frequency).
 * chat=off in vnaaats-bridge.cfg turns all of this off. If a vatSys update changes the internal call, the log says so and everything else keeps working.
 * This needs the V2 server and display changes on the pilot-chat branch: until those are released, messages are sent but not shown on the FDD.
 

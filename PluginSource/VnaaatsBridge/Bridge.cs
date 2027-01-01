@@ -495,6 +495,7 @@ namespace VnaaatsBridge
                     string head = ".msg " + callsign + " ";
                     said = t.StartsWith(head, StringComparison.OrdinalIgnoreCase) ? t.Substring(head.Length) : t;
                 }
+                if (string.Equals((string)args["via"], "radio", StringComparison.OrdinalIgnoreCase)) { return PilotChat.SendOnFrequency(callsign, said); }
                 return PilotChat.Send(callsign, said);       // no flight plan needed: the pilot only has to be online
             }
 

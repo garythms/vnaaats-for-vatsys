@@ -1,4 +1,4 @@
-vNAAATS Bridge for vatSys - live test, version 0.4
+vNAAATS Bridge for vatSys - live test, version 0.5
 ===================================================
 
 What it does: lets the vNAAATS FDD (vnaaats.com) control vatSys - Track, Untrack, Transfer, SELCAL, Contact Me, Highlight -
@@ -17,6 +17,10 @@ Install (Windows, vatSys closed)
 Taking aircraft: the FDD's Track button takes an aircraft without vatSys's activation / departure / estimate steps.
 It tries a plain accept, then accepting as your own sector, then inhibit + accept. Each step and the vatSys state before and
 after it is in the log line, so report that line back whatever happens.
+
+Coupling: vatSys only joins a flight plan to its live track automatically if the aircraft is within 7 NM of its filed
+route. The plugin also joins them by callsign (autocouple=1, on by default), so nobody has to couple by hand. It is logged
+as "Auto-couple: ...".
 
 Use
 * Log in to the FDD on the same position you are connected to in vatSys (or put  me=CZQO_FSS  in the cfg).

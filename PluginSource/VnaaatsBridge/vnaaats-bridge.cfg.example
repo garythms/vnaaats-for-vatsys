@@ -13,3 +13,5 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 # Taking an aircraft never uses vatSys's activation/estimate steps unless you switch this on (1).
 # Leave it off: the plugin tries the other ways first and the log shows which one worked.
 #takeactivate=0
+# Join each flight plan to the live VATSIM track with the same callsign (on by default). 0 = leave coupling to vatSys.
+#autocouple=1

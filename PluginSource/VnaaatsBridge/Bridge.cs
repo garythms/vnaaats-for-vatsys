@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 using vatsys;
 using static vatsys.FDP2;
+using static vatsys.RDP;
 using static vatsys.SectorsVolumes;
 
 namespace VnaaatsBridge
@@ -32,6 +33,7 @@ namespace VnaaatsBridge
         public static string Me = "";
         public static int PollSeconds = 3;
         public static bool RemoteLog = true;
+        public static bool AutoCouple = true;    // autocouple=0 turns off joining flight plans to their live track by callsign
         public static bool Activate = false;     // takeactivate=1: allow the vatSys activation step (EST) as a last resort when taking an aircraft
         public static string Path = "";
         public static string Problem = "";
@@ -66,6 +68,7 @@ namespace VnaaatsBridge
                         case "poll": int p; if (int.TryParse(v, out p)) PollSeconds = Math.Max(2, Math.Min(10, p)); break;
                         case "remotelog": RemoteLog = v != "0"; break;
                         case "takeactivate": Activate = v == "1"; break;
+                        case "autocouple": AutoCouple = v != "0"; break;
                     }
                 }
                 Uri u;
@@ -108,7 +111,7 @@ namespace VnaaatsBridge
     /// </summary>
     internal static class Bridge
     {
-        public const string Version = "0.4-live-test";
+        public const string Version = "0.5-live-test";
 
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
         private static Timer _poll;
@@ -309,6 +312,7 @@ namespace VnaaatsBridge
                     }
                     RunCommand(c);
                 }
+                AutoCouple();
                 SyncTracking();
             }
             catch (Exception ex)
@@ -671,6 +675,65 @@ namespace VnaaatsBridge
                 sel = i.Selcal;
             }
             return i.Level + "|" + sel;
+        }
+
+        private static readonly Dictionary<string, DateTime> CoupleTried = new Dictionary<string, DateTime>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Joins each flight plan that has no live track to the live VATSIM track with the same callsign, so nobody has to
+        /// couple by hand (vatSys's own automatic coupling needs the aircraft within 7 NM of its filed route). Local to this
+        /// vatSys only. Each attempt is tried at most once a minute and logged.
+        /// </summary>
+        private static void AutoCouple()
+        {
+            if (!Config.AutoCouple || Paused)
+            {
+                return;
+            }
+            string result = null;
+            var done = new ManualResetEvent(false);
+            MMI.InvokeOnGUI(() =>
+            {
+                try
+                {
+                    var sb = new StringBuilder();
+                    var tracks = RDP.RadarTracks.ToList();
+                    foreach (FDR f in GetFDRs.ToList())
+                    {
+                        if (f.CoupledTrack != null || string.IsNullOrEmpty(f.Callsign))
+                        {
+                            continue;
+                        }
+                        DateTime last;
+                        if (CoupleTried.TryGetValue(f.Callsign, out last) && (DateTime.UtcNow - last).TotalSeconds < 60)
+                        {
+                            continue;
+                        }
+                        RadarTrack rt = tracks.FirstOrDefault(t => t.CoupledFDR == null &&
+                            t.ActualAircraft != null && string.Equals(t.ActualAircraft.Callsign, f.Callsign, StringComparison.OrdinalIgnoreCase));
+                        if (rt == null)
+                        {
+                            continue;
+                        }
+                        CoupleTried[f.Callsign] = DateTime.UtcNow;
+                        RDP.Couple(f, rt);
+                        sb.Append(f.Callsign + (f.CoupledTrack != null ? " coupled to its live track" : " coupling asked but vatSys still shows it uncoupled") + "; ");
+                    }
+                    result = sb.ToString();
+                }
+                catch (Exception ex)
+                {
+                    result = "failed: " + ex.GetType().Name + " " + Trim(ex.Message, 80);
+                }
+                finally
+                {
+                    done.Set();
+                }
+            });
+            if (done.WaitOne(5000) && !string.IsNullOrEmpty(result))
+            {
+                Log("Auto-couple: " + result.TrimEnd(' ', ';'));
+            }
         }
 
         private static string Q(string v)

@@ -17,6 +17,7 @@ handling checked against the server's real command output; **not yet run inside 
 | SELCAL | opens vatSys's SELCAL window for the aircraft and notes the code | window opens; you press its send button |
 | Contact Me | selects the aircraft and opens vatSys's Contact Me menu | menu opens; you pick the frequency |
 | Highlight | selects the aircraft | aircraft selected |
+| (automatic) | every poll, a flight plan with no live track is coupled to the live VATSIM track with the same callsign (`RDP.Couple`); local to this vatSys, logged as `Auto-couple`; `autocouple=0` turns it off | aircraft shows as coupled without touching the Flight Plan window |
 | Takeover (relief) | same as Track without level | aircraft becomes yours |
 | RCL message, plan and route edits | not supported yet (reported back as failed with that message) | |
 

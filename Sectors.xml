@@ -4,7 +4,7 @@
     <Volumes></Volumes> 
     <ResponsibleSectors>GANOC,SHANO,SHANT,MONCT,GANDD,BRSTX</ResponsibleSectors>
   </Sector>  
-  <Sector FullName="Gander" Frequency="131.700" Callsign="CZQO_CTR" Name="GANOC">  
+  <Sector FullName="Gander" Frequency="131.700" Callsign="CZQO_FSS" Name="GANOC">  
     <Volumes>CZQX_GANDER,CZQX_NYTRANSITION,CZQX_SONDERSTROM</Volumes> 
     <ResponsibleSectors>MONCT</ResponsibleSectors>
   </Sector>

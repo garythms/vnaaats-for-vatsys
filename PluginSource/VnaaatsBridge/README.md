@@ -90,3 +90,11 @@ route (`FDR.Trajectory`, sampled every 10 NM along each leg) enters one within `
 and for `tailminutes` (default 15) afterwards. Other tracks are hidden through the plugin's `SelectASDTrackColour` hook (fully transparent colour)
 and/or by switching `Track.HasASDLabel` off. Whether vatSys honours either is being tested. `tests/RelevanceTest.cs` checks the decision against the
 profile's real boundaries (build it with mono and run it with the path to Volumes.xml).
+
+
+## EuroScope look (0.7)
+
+`TagData.cs` fetches `/GetAllFlightData` every 10 s (plugin key) and draws the EuroScope plugin's tag through custom label items
+(`VNAAATS_Callsign`, `_Level`, `_LevelReq`, `_Speed`, `_SpeedReq`, `_Handoff`, `_Equip`, `_TypeDest`, `_Scratch`, `_NtStar`, `_Owner`), laid out by the
+test `Labels.xml` (branch `euroscope-look-test`), and colours the symbol in `SelectASDTrackColour`. Colours are the EuroScope plugin's (`Styles.h`).
+`estags=0` turns it off. `tests/TagDataTest.cs` checks the colour rules.

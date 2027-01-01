@@ -46,6 +46,7 @@ namespace VnaaatsBridge
             public DateTime Checked = DateTime.MinValue;
             public DateTime LastQualified = DateTime.MinValue;
             public bool Relevant = true;
+            public int EntryMin = -1;                 // 0 = inside the airspace, n = enters in about n minutes, -1 = not known / not entering
             public string Why = "not checked yet";
         }
 
@@ -179,7 +180,9 @@ namespace VnaaatsBridge
 
             bool was = st.Relevant;
             string why;
-            bool qualifies = Qualifies(pos, groundspeed, RouteOf(fdr), out why);
+            int entry;
+            bool qualifies = Qualifies(pos, groundspeed, RouteOf(fdr), out why, out entry);
+            st.EntryMin = entry;
             if (qualifies)
             {
                 st.LastQualified = now;
@@ -212,9 +215,17 @@ namespace VnaaatsBridge
         /// <summary>The test itself. <paramref name="route"/> is the flight plan's predicted route (null when there is no flight plan).</summary>
         internal static bool Qualifies(Coordinate pos, double groundspeed, IList<Coordinate> route, out string why)
         {
+            int entry;
+            return Qualifies(pos, groundspeed, route, out why, out entry);
+        }
+
+        internal static bool Qualifies(Coordinate pos, double groundspeed, IList<Coordinate> route, out string why, out int entryMin)
+        {
             string area;
+            entryMin = -1;
             if (Inside(pos.Latitude, pos.Longitude, out area))
             {
+                entryMin = 0;
                 why = "inside " + area;
                 return true;
             }
@@ -252,6 +263,7 @@ namespace VnaaatsBridge
                     if (Inside(lat, lon, out area))
                     {
                         int mins = (int)Math.Round(here / speed * 60.0);
+                        entryMin = mins;
                         if (mins <= Minutes)
                         {
                             why = "enters " + area + " in about " + mins + " min";
@@ -302,10 +314,6 @@ namespace VnaaatsBridge
         /// <summary>True when this track should be hidden (and the hiding is switched on, and the airspace is known).</summary>
         public static bool ShouldHide(Track t)
         {
-            if (Mode == "off")
-            {
-                return false;
-            }
             EnsureLoaded();
             if (Polys.Count == 0)
             {
@@ -318,7 +326,15 @@ namespace VnaaatsBridge
                 return false;
             }
             Coordinate pos = t.GetLocation();
-            return !IsRelevant(cs, pos, t.GetGroundspeed(), fdr);
+            bool relevant = IsRelevant(cs, pos, t.GetGroundspeed(), fdr);    // evaluated even when hiding is off: the tag colours use the entry time
+            return Mode != "off" && !relevant;
+        }
+
+        /// <summary>Minutes until this aircraft enters the oceanic airspace (0 = inside), or -1 when unknown or not entering.</summary>
+        public static int EntryMinutes(string callsign)
+        {
+            State st;
+            return callsign != null && States.TryGetValue(callsign, out st) ? st.EntryMin : -1;
         }
 
         /// <summary>Switches the track's label on or off to match (only tracks this class switched off are ever switched back on).</summary>

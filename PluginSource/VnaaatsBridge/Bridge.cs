@@ -33,6 +33,7 @@ namespace VnaaatsBridge
         public static string Me = "";
         public static int PollSeconds = 3;
         public static bool RemoteLog = true;
+        public static bool EuroScopeTags = true;   // estags=0: leave vatSys's own symbol and tag colours alone
         public static bool AutoCouple = true;    // autocouple=0 turns off joining flight plans to their live track by callsign
         public static bool Activate = false;     // takeactivate=1: allow the vatSys activation step (EST) as a last resort when taking an aircraft
         public static string Path = "";
@@ -69,6 +70,7 @@ namespace VnaaatsBridge
                         case "remotelog": RemoteLog = v != "0"; break;
                         case "takeactivate": Activate = v == "1"; break;
                         case "autocouple": AutoCouple = v != "0"; break;
+                        case "estags": EuroScopeTags = v != "0"; break;
                         case "relevance": Relevance.SetMode(v); break;
                         case "relevantminutes": int rm; if (int.TryParse(v, out rm)) Relevance.Minutes = Math.Max(10, Math.Min(240, rm)); break;
                         case "tailminutes": int tm; if (int.TryParse(v, out tm)) Relevance.TailMinutes = Math.Max(0, Math.Min(120, tm)); break;
@@ -115,7 +117,7 @@ namespace VnaaatsBridge
     /// </summary>
     internal static class Bridge
     {
-        public const string Version = "0.6-live-test";
+        public const string Version = "0.7-live-test";
 
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
         private static Timer _poll;
@@ -171,7 +173,7 @@ namespace VnaaatsBridge
                    "   |   vatSys network: " + (Network.IsConnected ? "connected as " + Network.Callsign : "not connected") +
                    "   |   position polled: " + (me.Length == 0 ? "none" : me) +
                    "   |   last good poll: " + (LastPollOk == DateTime.MinValue ? "never" : LastPollOk.ToString("HH:mm:ss") + "Z") +
-                   "   |   commands done: " + Handled + ", failed: " + Failed + "   |   " + Relevance.Summary();
+                   "   |   commands done: " + Handled + ", failed: " + Failed + "   |   " + Relevance.Summary() + "   |   tag data: " + (TagData.Updated == DateTime.MinValue ? "none yet" : TagData.Count + " flights, " + (int)(DateTime.UtcNow - TagData.Updated).TotalSeconds + " s old");
         }
 
         // ---- start ---------------------------------------------------------------------------------------
@@ -391,7 +393,7 @@ namespace VnaaatsBridge
 
         // ---- the commands (always on vatSys's user-interface thread) ----------------------------------
 
-        private static bool HandoffToMe(FDR fdr)
+        internal static bool HandoffToMe(FDR fdr)
         {
             var hc = fdr.HandoffController;
             return hc != null && string.Equals(hc.Callsign, Network.Callsign, StringComparison.OrdinalIgnoreCase);
@@ -894,6 +896,19 @@ namespace VnaaatsBridge
             catch (Exception ex)
             {
                 Notice("Tracked-list report failed: " + ex.Message);
+            }
+
+            try
+            {
+                // the flight data the EuroScope-style tags show (levels, Mach, CPDLC requests, notes, clearance state)
+                if (!Paused && Config.Problem.Length == 0 && Config.EuroScopeTags)
+                {
+                    TagData.Refresh(Get(Url("/GetAllFlightData", "&sort=0")));
+                }
+            }
+            catch (Exception ex)
+            {
+                LogOnce("tagdata-" + Trim(ex.Message, 40), "Could not read the flight data for the tags (tags show what they can): " + ex.Message);
             }
 
             try

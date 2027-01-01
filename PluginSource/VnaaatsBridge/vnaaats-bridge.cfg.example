@@ -22,3 +22,5 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 #tailminutes=15
 # The profile volumes that count as oceanic (names from Volumes.xml):
 #oceanicvolumes=EGGX_SHANWICK,CZQX_GANDER,CZQX_NYTRANSITION,CZQX_SONDERSTROM,BIRD_6,BIRD_1,BIRD_2,BIRD_3,NUUK,LPPO_FSS,NY_FSS
+# EuroScope look: the symbol and tag colours and the tag contents of the EuroScope plugin (needs the test Labels.xml in the profile folder). 0 = off.
+#estags=1

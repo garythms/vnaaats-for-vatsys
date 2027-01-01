@@ -1,4 +1,4 @@
-vNAAATS Bridge for vatSys - live test, version 0.6
+vNAAATS Bridge for vatSys - live test, version 0.7
 ===================================================
 
 What it does: lets the vNAAATS FDD (vnaaats.com) control vatSys - Track, Untrack, Transfer, SELCAL, Contact Me, Highlight -
@@ -27,6 +27,14 @@ after leaving), as the EuroScope plugin does. vatSys has no "hide this track" ca
 colour, and switching the track's label off. In the bridge window, "Hide non-oceanic traffic" lets you pick each on its own: please note
 which one makes the European traffic disappear. "Show filter result" lists what is shown and hidden, and why. If the filter misbehaves,
 choose Off (everything is shown again).
+
+EuroScope look (new in 0.7): the aircraft symbol and the tag use the EuroScope plugin's colours and lines: blue = not yours, orange = yours,
+white = handoff offered to you (H/O), green = voice position reports nobody tracks, purple callsign = no clearance yet and within 15 minutes of
+the airspace; the tag shows callsign (red star if natTrak was sent), level with the cleared level (390^400, 400v380) and a flashing CPDLC request
+(?370), ground speed (N485) or the assigned Mach (M84) with a request (?M85), H/O, * if not equipped, and with the extended tag the type and
+destination, then the note. The tag layout is the profile's Labels.xml, so ALSO copy the Labels.xml from this zip into your profile folder
+(rename the old one to Labels.xml.old first) and restart vatSys. To go back: put the old Labels.xml back and add estags=0 to vnaaats-bridge.cfg.
+The conflict colours (yellow and red) and the jet-shaped symbol are not copied: vatSys draws its own symbol shape and has its own alerts.
 
 Use
 * Log in to the FDD on the same position you are connected to in vatSys (or put  me=CZQO_FSS  in the cfg).

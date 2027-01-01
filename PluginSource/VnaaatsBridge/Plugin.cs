@@ -30,6 +30,19 @@ namespace VnaaatsBridge
         public const string StatusItem = "VNAAATS_Status";
         public const string SelcalItem = "VNAAATS_Selcal";
 
+        // The EuroScope-style tag (see TagData.cs); every one is listed in the profile's Labels.xml
+        public const string OwnerItem = "VNAAATS_Owner";
+        public const string CallsignItem = "VNAAATS_Callsign";
+        public const string NtStarItem = "VNAAATS_NtStar";
+        public const string LevelItem = "VNAAATS_Level";
+        public const string LevelReqItem = "VNAAATS_LevelReq";
+        public const string SpeedItem = "VNAAATS_Speed";
+        public const string SpeedReqItem = "VNAAATS_SpeedReq";
+        public const string HandoffItem = "VNAAATS_Handoff";
+        public const string EquipItem = "VNAAATS_Equip";
+        public const string TypeDestItem = "VNAAATS_TypeDest";
+        public const string ScratchItem = "VNAAATS_Scratch";
+
         private static readonly Regex SelcalRegex = new Regex(@"\bSEL/(\w{4})\b", RegexOptions.Compiled);
 
         /// <summary>Status text per callsign, shown by the VNAAATS_Status label item (test data set from the window).</summary>
@@ -80,6 +93,16 @@ namespace VnaaatsBridge
 
         public CustomLabelItem GetCustomLabelItem(string itemType, Track track, FDR flightDataRecord, RadarTrack radarTrack)
         {
+            if (Config.EuroScopeTags && itemType.StartsWith("VNAAATS_", StringComparison.Ordinal) && itemType != StatusItem && itemType != SelcalItem)
+            {
+                try { return TagData.LabelItem(itemType, track, flightDataRecord, radarTrack); }
+                catch (Exception ex)
+                {
+                    Bridge.LogOnce("tag-error-" + itemType, "Tag item " + itemType + " failed: " + ex.GetType().Name + " " + ex.Message);
+                    return null;
+                }
+            }
+
             if (flightDataRecord == null)
             {
                 return null;
@@ -132,6 +155,15 @@ namespace VnaaatsBridge
                 if (hide && Relevance.UseColour)
                 {
                     return new CustomColour(0, 0, 0, 0);     // fully transparent: the track symbol is not seen (if vatSys honours the alpha)
+                }
+                if (Config.EuroScopeTags)
+                {
+                    FDR fdr = track.GetFDR(false);
+                    string cs = fdr != null && !string.IsNullOrEmpty(fdr.Callsign) ? fdr.Callsign : (track.GetPilot() != null ? track.GetPilot().Callsign : null);
+                    if (!string.IsNullOrEmpty(cs))
+                    {
+                        return TagData.Of(cs, fdr).Symbol;   // blue, orange when mine, white when offered to me, green for voice reports
+                    }
                 }
             }
             catch (Exception ex)

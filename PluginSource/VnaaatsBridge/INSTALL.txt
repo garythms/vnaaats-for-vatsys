@@ -1,4 +1,4 @@
-vNAAATS Bridge for vatSys - live test, version 0.5
+vNAAATS Bridge for vatSys - live test, version 0.6
 ===================================================
 
 What it does: lets the vNAAATS FDD (vnaaats.com) control vatSys - Track, Untrack, Transfer, SELCAL, Contact Me, Highlight -
@@ -21,6 +21,12 @@ after it is in the log line, so report that line back whatever happens.
 Coupling: vatSys only joins a flight plan to its live track automatically if the aircraft is within 7 NM of its filed
 route. The plugin also joins them by callsign (autocouple=1, on by default), so nobody has to couple by hand. It is logged
 as "Auto-couple: ...".
+
+Traffic filter: only oceanic traffic is kept visible (inside the oceanic airspace, or its route enters it within 60 minutes, and 15 minutes
+after leaving), as the EuroScope plugin does. vatSys has no "hide this track" call, so the plugin tries two ways: a fully transparent track
+colour, and switching the track's label off. In the bridge window, "Hide non-oceanic traffic" lets you pick each on its own: please note
+which one makes the European traffic disappear. "Show filter result" lists what is shown and hidden, and why. If the filter misbehaves,
+choose Off (everything is shown again).
 
 Use
 * Log in to the FDD on the same position you are connected to in vatSys (or put  me=CZQO_FSS  in the cfg).

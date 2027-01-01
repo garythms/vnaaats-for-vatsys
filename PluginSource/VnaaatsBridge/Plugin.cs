@@ -125,6 +125,19 @@ namespace VnaaatsBridge
         // Returning null keeps vatSys's own track colours.
         public CustomColour SelectASDTrackColour(Track track)
         {
+            try
+            {
+                bool hide = Relevance.ShouldHide(track);
+                Relevance.ApplyLabel(track, hide);
+                if (hide && Relevance.UseColour)
+                {
+                    return new CustomColour(0, 0, 0, 0);     // fully transparent: the track symbol is not seen (if vatSys honours the alpha)
+                }
+            }
+            catch (Exception ex)
+            {
+                Bridge.LogOnce("filter-error", "Traffic filter failed, all traffic is shown: " + ex.GetType().Name + " " + ex.Message);
+            }
             return null;
         }
 

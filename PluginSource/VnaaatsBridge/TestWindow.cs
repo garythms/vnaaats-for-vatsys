@@ -30,7 +30,7 @@ namespace VnaaatsBridge
         public TestWindow()
         {
             Text = "vNAAATS Bridge - test";
-            Size = new Size(640, 620);
+            Size = new Size(640, 680);
             StartPosition = FormStartPosition.CenterScreen;
             TopMost = true;
 
@@ -58,6 +58,18 @@ namespace VnaaatsBridge
             Controls.Add(pause);
 
             int y = 104;
+            Controls.Add(new Label { Left = 10, Top = y + 4, Width = 150, Text = "Hide non-oceanic traffic:" });
+            var mode = new ComboBox { Left = 165, Top = y, Width = 170, DropDownStyle = ComboBoxStyle.DropDownList };
+            mode.Items.AddRange(new object[] { "Off (show everything)", "Colour and label", "Colour only", "Label only" });
+            mode.SelectedIndex = Relevance.Mode == "off" ? 0 : Relevance.Mode == "colour" ? 2 : Relevance.Mode == "label" ? 3 : 1;
+            mode.SelectedIndexChanged += (s, e) =>
+            {
+                Relevance.SetMode(new[] { "off", "both", "colour", "label" }[mode.SelectedIndex]);
+                Bridge.Log("Traffic filter mode: " + Relevance.Mode + " - look at the radar and say what disappeared");
+            };
+            Controls.Add(mode);
+            AddButton("Show filter result", 345, y, (s, e) => Write(Relevance.Report()));
+            y += 36;
             AddButton("1. Show selected aircraft", 10, y, ShowSelected);
             AddButton("Poll server now", 200, y, (s, e) => Bridge.PollNow());
             AddButton("Clear log", 370, y, (s, e) => _log.Clear());

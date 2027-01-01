@@ -81,3 +81,12 @@ Result: `bin\Release\net472\VnaaatsBridge.dll`.
 
 Tick "Pause the bridge" in the test window to stop it collecting commands and sending anything, or remove the dll from the
 `Plugins` folder and restart vatSys.
+
+
+## Traffic filter (0.6)
+
+`Relevance.cs` decides, per aircraft, whether it is oceanic traffic: inside one of the profile's oceanic volumes (`Volumes.xml`), or its predicted
+route (`FDR.Trajectory`, sampled every 10 NM along each leg) enters one within `relevantminutes` (default 60) at its ground speed (at least 250 kt),
+and for `tailminutes` (default 15) afterwards. Other tracks are hidden through the plugin's `SelectASDTrackColour` hook (fully transparent colour)
+and/or by switching `Track.HasASDLabel` off. Whether vatSys honours either is being tested. `tests/RelevanceTest.cs` checks the decision against the
+profile's real boundaries (build it with mono and run it with the path to Volumes.xml).

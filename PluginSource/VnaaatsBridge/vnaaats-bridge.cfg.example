@@ -15,3 +15,10 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 #takeactivate=0
 # Join each flight plan to the live VATSIM track with the same callsign (on by default). 0 = leave coupling to vatSys.
 #autocouple=1
+# Traffic filter, like the EuroScope plugin's relevance test: only aircraft inside the oceanic airspace (or whose route enters it within
+# relevantminutes) stay visible; the rest of Europe is hidden. Modes: both (default), colour, label, off. Can also be changed in the test window.
+#relevance=both
+#relevantminutes=60
+#tailminutes=15
+# The profile volumes that count as oceanic (names from Volumes.xml):
+#oceanicvolumes=EGGX_SHANWICK,CZQX_GANDER,CZQX_NYTRANSITION,CZQX_SONDERSTROM,BIRD_6,BIRD_1,BIRD_2,BIRD_3,NUUK,LPPO_FSS,NY_FSS

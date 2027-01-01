@@ -69,6 +69,10 @@ namespace VnaaatsBridge
                         case "remotelog": RemoteLog = v != "0"; break;
                         case "takeactivate": Activate = v == "1"; break;
                         case "autocouple": AutoCouple = v != "0"; break;
+                        case "relevance": Relevance.SetMode(v); break;
+                        case "relevantminutes": int rm; if (int.TryParse(v, out rm)) Relevance.Minutes = Math.Max(10, Math.Min(240, rm)); break;
+                        case "tailminutes": int tm; if (int.TryParse(v, out tm)) Relevance.TailMinutes = Math.Max(0, Math.Min(120, tm)); break;
+                        case "oceanicvolumes": Relevance.VolumeNames = v.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(x => x.Trim()).ToArray(); break;
                     }
                 }
                 Uri u;
@@ -111,7 +115,7 @@ namespace VnaaatsBridge
     /// </summary>
     internal static class Bridge
     {
-        public const string Version = "0.5-live-test";
+        public const string Version = "0.6-live-test";
 
         private static readonly HttpClient Http = new HttpClient { Timeout = TimeSpan.FromSeconds(8) };
         private static Timer _poll;
@@ -167,7 +171,7 @@ namespace VnaaatsBridge
                    "   |   vatSys network: " + (Network.IsConnected ? "connected as " + Network.Callsign : "not connected") +
                    "   |   position polled: " + (me.Length == 0 ? "none" : me) +
                    "   |   last good poll: " + (LastPollOk == DateTime.MinValue ? "never" : LastPollOk.ToString("HH:mm:ss") + "Z") +
-                   "   |   commands done: " + Handled + ", failed: " + Failed;
+                   "   |   commands done: " + Handled + ", failed: " + Failed + "   |   " + Relevance.Summary();
         }
 
         // ---- start ---------------------------------------------------------------------------------------
@@ -195,6 +199,21 @@ namespace VnaaatsBridge
         }
 
         // ---- logging -------------------------------------------------------------------------------------
+
+        private static readonly HashSet<string> LoggedOnce = new HashSet<string>();
+
+        /// <summary>Logs a line the first time only (for a problem that would otherwise repeat on every redraw).</summary>
+        public static void LogOnce(string key, string text)
+        {
+            lock (LoggedOnce)
+            {
+                if (!LoggedOnce.Add(key))
+                {
+                    return;
+                }
+            }
+            Log(text);
+        }
 
         public static void Log(string text)
         {

@@ -34,4 +34,7 @@
     <Reference Include="System.Drawing" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+  </ItemGroup>
 </Project>

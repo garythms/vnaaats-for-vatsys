@@ -39,6 +39,38 @@ namespace VnaaatsBridge
             return r.Length > 0 ? r : S(f.Route);
         }
 
+        private static System.Reflection.FieldInfo _inst;
+        private static System.Reflection.MethodInfo _sendChange;
+
+        /// <summary>
+        /// Tells the network about the change, as vatSys's own Flight Plan window does after it edits a plan (FDP2.ModifyFDR / ModifyRoute only change vatSys's copy).
+        /// Returns "" when sent, or why not (the change then stays in vatSys only).
+        /// </summary>
+        internal static string SendChange(FDR f)
+        {
+            try
+            {
+                if (_sendChange == null)
+                {
+                    const System.Reflection.BindingFlags all = System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
+                    _inst = typeof(Network).GetField("Instance", all);
+                    _sendChange = typeof(Network).GetMethod("SendFlightPlanChange", all, null, new[] { typeof(FDR) }, null);
+                    if (_inst == null || _sendChange == null) { return "this vatSys build has no way to send the amendment by itself"; }
+                }
+                if (!Network.IsConnected) { return "vatSys is not connected to the network"; }
+                if (!f.HavePermission) { return "vatSys does not give you permission to amend this flight plan"; }
+                _sendChange.Invoke(_inst.GetValue(null), new object[] { f });
+                return "";
+            }
+            catch (Exception ex) { return ex.GetType().Name + ": " + ex.Message; }
+        }
+
+        private static string Sent(FDR f, string what)
+        {
+            string why = SendChange(f);
+            return why.Length == 0 ? what + " in vatSys and sent to the network" : what + " in vatSys ONLY - not sent to the network (" + why + ")";
+        }
+
         public static Result Get(FDR f)
         {
             var ci = CultureInfo.InvariantCulture;
@@ -118,7 +150,7 @@ namespace VnaaatsBridge
             {
                 return Result.Fail("vatSys refused the change: " + string.Join("; ", errs.Select(e => e.Message).Distinct()));
             }
-            return Result.Good("Flight plan for " + f.Callsign + " amended in vatSys");
+            return Result.Good(Sent(f, "Flight plan for " + f.Callsign + " amended"));
         }
 
         public static Result SetRoute(FDR f, string want)
@@ -138,7 +170,7 @@ namespace VnaaatsBridge
                 return Result.Good("Route for " + f.Callsign + " is already as sent - nothing to change");
             }
             FDP2.ModifyRoute(f, next);
-            return Result.Good("Route for " + f.Callsign + " amended in vatSys");
+            return Result.Good(Sent(f, "Route for " + f.Callsign + " amended"));
         }
     }
 }

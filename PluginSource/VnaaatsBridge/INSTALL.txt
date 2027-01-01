@@ -66,7 +66,7 @@ Version 0.10 - what EuroScope does that vatSys was missing:
 * Callsigns show in [brackets] while the aircraft is connected to our CPDLC station (and the brackets go when the tag is released after UNICOM).
 * Flight plan and route edit from the FDD now reach vatSys: the FDD's Edit plan box reads the plan from vatSys and writes your changes back (vatSys's own
   flight plan change). Route edit replaces only the oceanic fixes, keeping the departure, airways and arrival. Only the controller tracking the aircraft can.
-  vatSys keeps no fuel figure, so the fuel boxes show 00:00 and are ignored. Please check one on the sweatbox: the log line says what vatSys did.
+  vatSys keeps no fuel figure, so the fuel boxes show 00:00 and are ignored. vatSys's own edit call only changes its own copy, so the bridge then sends the amendment to the network the way vatSys's Flight Plan window does (needs vatSys to give you permission on that aircraft). The result line says 'sent to the network' or 'in vatSys ONLY' with the reason. Please check one on the sweatbox against what another controller sees.
 * Scratchpad note: a note typed in vatSys (the flight plan's Global Ops field, which vatSys shares with other vatSys controllers) goes to the FDD, and a note
   typed on the FDD is written into vatSys for aircraft you track. 15 characters, capitals. notes=off turns it off.
 * Re-track: after a vatSys crash or reconnect the bridge asks the server which aircraft you had (it remembers for 5 minutes) and takes them back as their flight

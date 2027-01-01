@@ -56,6 +56,9 @@ Version 0.9 - pilot chat:
 * The FDD Contact Me button still opens vatSys's own Contact Me menu (pick the frequency). Replies from the strip's chat panel send 'Please contact me on <frequency>'.
 * Frequency text: a pilot's text on a frequency reaches the FDD only if that frequency is loaded in your vatSys (vatSys ignores text on others). The panel's
   'Reply: privately / on frequency' switch answers on your transmitting frequencies as 'BAW123, <text>' (default: on frequency when the pilot wrote on frequency).
+* FDD 'Freq' button: send a message to everyone on your frequency (and see what pilots write on it).
+* Auto RCL and Auto Contact Me: with this bridge they go out by themselves: no start-up question and no 10-second countdown box, because nothing is typed
+  into a window. Contact Me is sent as a private message with your name and frequency (no menu to click). Switch Auto RCL off on the FDD to stop them.
 * chat=off in vnaaats-bridge.cfg turns all of this off. If a vatSys update changes the internal call, the log says so and everything else keeps working.
 * This needs the V2 server and display changes on the pilot-chat branch: until those are released, messages are sent but not shown on the FDD.
 

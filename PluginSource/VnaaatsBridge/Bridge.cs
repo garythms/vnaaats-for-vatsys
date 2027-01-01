@@ -322,7 +322,7 @@ namespace VnaaatsBridge
                     Notice("Not polling: not connected to the vatSys network (or put me=YOURCALLSIGN in vnaaats-bridge.cfg).");
                     return;
                 }
-                string body = Get(Url("/PluginCommands", "&me=" + Uri.EscapeDataString(me)));
+                string body = Get(Url("/PluginCommands", "&kind=vatsys&me=" + Uri.EscapeDataString(me)));
                 LastPollOk = DateTime.UtcNow;
                 _lastNotice = "";
                 var arr = JArray.Parse(body);
@@ -486,6 +486,10 @@ namespace VnaaatsBridge
 
         private static Result Execute(string type, string callsign, JObject args)
         {
+            if (type == "contactme" && !string.IsNullOrEmpty((string)args["chat"]))
+            {
+                return PilotChat.Send(callsign, (string)args["chat"]);       // the server supplied the message (your name and frequency): no menu to click
+            }
             if (type == "natmsg" || type == "chatmsg")      // Auto RCL / RCL REQ message, and replies typed on the FDD strip: a private message to the pilot
             {
                 string said = (string)args["chat"];

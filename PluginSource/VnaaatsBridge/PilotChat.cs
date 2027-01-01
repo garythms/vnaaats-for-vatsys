@@ -98,8 +98,10 @@ namespace VnaaatsBridge
             try
             {
                 if (!Network.IsConnected) { return Result.Fail("vatSys is not connected to VATSIM"); }
-                Network.SendRadioMessage(callsign + ", " + text);
-                return Result.Good("Sent on frequency (your transmitting frequencies in vatSys): " + callsign + ", " + text);
+                bool toAll = string.Equals(callsign, "FREQ", StringComparison.OrdinalIgnoreCase);     // the FDD's Freq button: to everyone on the frequency
+                string line = toAll ? text : callsign + ", " + text;
+                Network.SendRadioMessage(line);
+                return Result.Good("Sent on frequency (your transmitting frequencies in vatSys): " + line);
             }
             catch (Exception ex)
             {

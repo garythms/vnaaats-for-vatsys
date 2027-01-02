@@ -41,3 +41,7 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 # The first line of a tag is who tracks the aircraft. For your own aircraft that is your own callsign, so it is hidden. all = show it again.
 #owner=hidden
 
+
+# Radar text (tags, labels, map text) in another typeface instead of vatSys's Terminus, e.g. font=Segoe UI. Proportional fonts do not line up in columns like Terminus.
+#font=Segoe UI
+#fontscale=1.0

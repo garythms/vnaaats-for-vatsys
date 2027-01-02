@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Maps>
+  <!-- Shannon transfer line and GOTA line, drawn from the SHANNON_TRANS and GOTA boundaries in Volumes.xml -->
+  <Map Type="Local_Private" Name="Transfer Lines" CustomColourName="TransferViolet" Priority="1">
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+483144.000-0075943.000/+483400.000-0084500.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+483400.000-0084500.000/+485019.000-0115940.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+485019.000-0115940.000/+490000.000-0140000.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+490000.000-0140000.000/+490000.000-0150000.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+490000.000-0150000.000/+570000.000-0150000.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+570000.000-0150000.000/+570000.000-0120000.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+570000.000-0120000.000/+570000.000-0100000.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+570000.000-0100000.000/+543400.000-0100000.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+543400.000-0100000.000/+542150.000-0120020.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+542150.000-0120020.000/+540000.000-0150000.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+540000.000-0150000.000/+510000.000-0150000.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+510000.000-0150000.000/+510000.000-0080000.000</Line>
+    <Line Name="SHANNON" Pattern="Solid" Width="1.5">+510000.000-0080000.000/+483144.000-0075943.000</Line>
+    <Line Name="GOTA" Pattern="Solid" Width="1.5">+633000.000-0550000.000/+535256.000-0550000.000</Line>
+    <Line Name="GOTA" Pattern="Solid" Width="1.5">+535256.000-0550000.000/+570000.000-0590000.000</Line>
+    <Line Name="GOTA" Pattern="Solid" Width="1.5">+570000.000-0590000.000/+610000.000-0630000.000</Line>
+    <Line Name="GOTA" Pattern="Solid" Width="1.5">+610000.000-0630000.000/+640000.000-0630000.000</Line>
+    <Line Name="GOTA" Pattern="Solid" Width="1.5">+640000.000-0630000.000/+650000.000-0600000.000</Line>
+    <Line Name="GOTA" Pattern="Solid" Width="1.5">+650000.000-0600000.000/+650000.000-0574500.000</Line>
+  </Map>
+</Maps>

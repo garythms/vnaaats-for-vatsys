@@ -1,0 +1,43 @@
+# Copy this file to  vnaaats-bridge.cfg  in the same folder as VnaaatsBridge.dll and fill in the key.
+# Never share or commit vnaaats-bridge.cfg: the key identifies you.
+server=https://vnaaats.com
+# Your personal plugin key: the same value as  key=  in the EuroScope plugin's vnaaats.cfg
+key=PASTE_YOUR_PLUGIN_KEY_HERE
+# Optional: the position whose FDD commands this vatSys should carry out, e.g. CZQO_FSS.
+# Leave it out to use the callsign you are connected to vatSys with.
+#me=CZQO_FSS
+# Seconds between checks for commands (2 to 10)
+#poll=3
+# Send a copy of the plugin log to the server (1) or keep it on this PC only (0)
+#remotelog=1
+# Taking an aircraft never uses vatSys's activation/estimate steps unless you switch this on (1).
+# Leave it off: the plugin tries the other ways first and the log shows which one worked.
+#takeactivate=0
+# Join each flight plan to the live VATSIM track with the same callsign (on by default). 0 = leave coupling to vatSys.
+#autocouple=1
+# Traffic filter, like the EuroScope plugin's relevance test: only aircraft inside the oceanic airspace (or whose route enters it within
+# relevantminutes) stay visible; the rest of Europe is hidden. Modes: both (default), colour, label, off. Can also be changed in the test window.
+#relevance=both
+#relevantminutes=60
+#tailminutes=15
+# The profile volumes that count as oceanic (names from Volumes.xml):
+#oceanicvolumes=EGGX_SHANWICK,CZQX_GANDER,CZQX_NYTRANSITION,CZQX_SONDERSTROM,BIRD_6,BIRD_1,BIRD_2,BIRD_3,NUUK,LPPO_FSS,NY_FSS
+# EuroScope look: the symbol and tag colours and the tag contents of the EuroScope plugin (needs the test Labels.xml in the profile folder). 0 = off.
+#estags=1
+# The 'Relevant controllers' list replaces vatSys's own ATC list (which shows every controller in range). off = leave vatSys's list alone.
+#atclist=own
+# Pilot chat: the bridge sends the FDD's messages to pilots and passes pilot messages to the FDD. off = neither.
+#chat=on
+# Parity with the EuroScope plugin (all on by default, off = 0 or off):
+#retrack=on
+#notes=on
+#conflicts=on
+# SELCAL: auto = tones and written message by themselves; window = only open vatSys's SELCAL window.
+#selcal=auto
+# Tell the server who vatSys's voice is hearing, for the FDD's talker box / Last RX. off = do not.
+#rx=on
+# Today's NAT tracks are drawn on Maps > Tracks and Airways > Current NAT Tracks, built at start-up and every 30 minutes. off = do not.
+#nattracks=on
+# The first line of a tag is who tracks the aircraft. For your own aircraft that is your own callsign, so it is hidden. all = show it again.
+#owner=hidden
+

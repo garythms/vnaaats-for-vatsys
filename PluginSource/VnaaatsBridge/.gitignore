@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+vnaaats-bridge.cfg
+vnaaats-bridge.log

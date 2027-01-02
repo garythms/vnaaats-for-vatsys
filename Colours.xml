@@ -385,6 +385,13 @@
 		<G>110</G>
 		<B>142</B>
   </Colour>   
+  <Colour id="Custom">
+		<Use>Transfer lines (Shannon, GOTA)</Use>
+		<Name>TransferViolet</Name>
+		<R>238</R>
+		<G>130</G>
+		<B>238</B>
+  </Colour>   
   <Colour id="PrimaryMap">
 		<Use>System Maps</Use>
 		<Name>YellowGreen</Name>

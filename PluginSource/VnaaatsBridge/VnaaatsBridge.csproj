@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Build on Windows with Visual Studio 2019/2022 or:  dotnet build -c Release
+    Set VatSysDir (the folder that contains bin\vatSys.exe) if it is not the default below:  dotnet build -c Release -p:VatSysDir="D:\vatSys"
+    vatSys is a 32-bit .NET Framework 4.7.2 program, so the plugin must be x86 / net472.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <PlatformTarget>x86</PlatformTarget>
+    <AssemblyName>VnaaatsBridge</AssemblyName>
+    <RootNamespace>VnaaatsBridge</RootNamespace>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <VatSysDir Condition="'$(VatSysDir)' == ''">C:\Program Files (x86)\vatSys</VatSysDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="vatSys">
+      <HintPath>$(VatSysDir)\bin\vatSys.exe</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="VATSYSControls">
+      <HintPath>$(VatSysDir)\bin\VATSYSControls.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(VatSysDir)\bin\Newtonsoft.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="tests\**" />
+  </ItemGroup>
+</Project>

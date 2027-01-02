@@ -1,0 +1,126 @@
+vNAAATS Bridge for vatSys - live test, version 0.11
+====================================================
+
+What it does: lets the vNAAATS FDD (vnaaats.com) control vatSys - Track, Untrack, Transfer, SELCAL, Contact Me, Highlight -
+and tells the server about tracking, cleared level and SELCAL changes so the FDD stays in step. Not yet run inside vatSys.
+
+Install (Windows, vatSys closed)
+1. Copy VnaaatsBridge.dll into   Documents\vatSys Files\Profiles\<your profile>\Plugins\
+2. In the same folder copy  vnaaats-bridge.cfg.example  to  vnaaats-bridge.cfg  and replace PASTE_YOUR_PLUGIN_KEY_HERE with
+   your own plugin key (the  key=  value from the EuroScope plugin's vnaaats.cfg). Do not share this file.
+3. Optional, to show a status tag and the SELCAL on the aircraft label, add these two lines inside a <DataLine> of the
+   profile's Labels.xml:
+       <Item Type="VNAAATS_Status" />
+       <Item Type="VNAAATS_Selcal" />
+4. Start vatSys and connect. Menu bar: Windows > "vNAAATS Bridge test" shows the link status and a live log.
+
+Taking aircraft: the FDD's Track button takes an aircraft without vatSys's activation / departure / estimate steps.
+It tries a plain accept, then accepting as your own sector, then inhibit + accept. Each step and the vatSys state before and
+after it is in the log line, so report that line back whatever happens.
+
+Coupling: vatSys only joins a flight plan to its live track automatically if the aircraft is within 7 NM of its filed
+route. The plugin also joins them by callsign (autocouple=1, on by default), so nobody has to couple by hand. It is logged
+as "Auto-couple: ...".
+
+Traffic filter: only oceanic traffic is kept visible (inside the oceanic airspace, or its route enters it within 60 minutes, and 15 minutes
+after leaving), as the EuroScope plugin does. vatSys has no "hide this track" call, so the plugin tries two ways: a fully transparent track
+colour, and switching the track's label off. In the bridge window, "Hide non-oceanic traffic" lets you pick each on its own: please note
+which one makes the European traffic disappear. "Show filter result" lists what is shown and hidden, and why. If the filter misbehaves,
+choose Off (everything is shown again).
+
+EuroScope look (new in 0.7): the aircraft symbol and the tag use the EuroScope plugin's colours and lines: blue = not yours, orange = yours,
+white = handoff offered to you (H/O), green = voice position reports nobody tracks, purple callsign = no clearance yet and within 15 minutes of
+the airspace; the tag shows callsign (red star if natTrak was sent), level with the cleared level (390^400, 400v380) and a flashing CPDLC request
+(?370), ground speed (N485) or the assigned Mach (M84) with a request (?M85), H/O, * if not equipped, and with the extended tag the type and
+destination, then the note. The tag layout is the profile's Labels.xml, so ALSO copy the Labels.xml from this zip into your profile folder
+(rename the old one to Labels.xml.old first) and restart vatSys. To go back: put the old Labels.xml back and add estags=0 to vnaaats-bridge.cfg.
+The conflict colours (yellow and red) are not copied: vatSys has its own alerts.
+
+Version 0.8 (profile files as well as the dll):
+* Jet symbol: the EuroScope jet shape replaces vatSys's aircraft symbol. Copy Tracks.xml from this zip into your profile folder (keep the old one as Tracks.xml.old). vatSys
+  chooses the symbol by squawk, so the jet is SOLID when the aircraft squawks 2000 and an OUTLINE otherwise (EuroScope uses 'cleared or tracked').
+* Relevant controllers: vatSys cannot filter its own ATC list, so the plugin switches that list off (Settings > ATC List can turn it back on)
+  and opens its own 'Relevant controllers' window: only Gander, Shanwick, New York, Santa Maria, Reykjavik, Scottish, Shannon (not EISN_L),
+  Gander Domestic, Moncton, Montreal, Brest, Edmonton and Nuuk centre/FSS positions, and you. Windows menu > Relevant controllers opens it again.
+  atclist=off in vnaaats-bridge.cfg leaves vatSys's own list alone.
+* Shannon transfer line and GOTA line: a new map 'FIR/Transfer Lines' (violet), drawn from the SHANNON_TRANS and GOTA boundaries in the profile's
+  Volumes.xml. Copy Positions.xml and 'Maps/FIR/Transfer Lines.xml' from this zip into your profile folder; it is switched on for North Alantic Tracks,
+  Gander Oceanic and Shanwick Oceanic (or tick it under Maps > FIR > Transfer Lines).
+  The profile already had some lines named GOTA off Newfoundland (45-53N, 50-54W); those are untouched.
+
+Version 0.9 - pilot chat:
+* The FDD's Auto RCL, RCL REQ and reply messages are now sent by the bridge itself as private messages (the same call vatSys's own chat window uses):
+  no typing, no clipboard, no window in front. The bridge window log shows 'Message sent to BAW123' or why not (pilot not online, not connected).
+* Private messages and frequency text from pilots are passed to the server, so the FDD strip can flash and keep the conversation. Only text from pilots who
+  are online is passed on; controller-to-controller chat is not. The server keeps it for 3 days.
+* The FDD Contact Me button still opens vatSys's own Contact Me menu (pick the frequency). Replies from the strip's chat panel send 'Please contact me on <frequency>'.
+* Frequency text: a pilot's text on a frequency reaches the FDD only if that frequency is loaded in your vatSys (vatSys ignores text on others). The panel's
+  'Reply: privately / on frequency' switch answers on your transmitting frequencies as 'BAW123, <text>' (default: on frequency when the pilot wrote on frequency).
+* FDD 'Freq' button: send a message to everyone on your frequency (and see what pilots write on it).
+* Auto RCL and Auto Contact Me: with this bridge they go out by themselves: no start-up question and no 10-second countdown box, because nothing is typed
+  into a window. Contact Me is sent as a private message with your name and frequency (no menu to click). Switch Auto RCL off on the FDD to stop them.
+* chat=off in vnaaats-bridge.cfg turns all of this off. If a vatSys update changes the internal call, the log says so and everything else keeps working.
+* This needs the V2 server and display changes on the pilot-chat branch: until those are released, messages are sent but not shown on the FDD.
+
+Version 0.10 - what EuroScope does that vatSys was missing:
+* Callsigns show in [brackets] while the aircraft is connected to our CPDLC station (and the brackets go when the tag is released after UNICOM).
+* Flight plan and route edit from the FDD now reach vatSys: the FDD's Edit plan box reads the plan from vatSys and writes your changes back (vatSys's own
+  flight plan change). Route edit replaces only the oceanic fixes, keeping the departure, airways and arrival. Only the controller tracking the aircraft can.
+  vatSys keeps no fuel figure, so the fuel boxes show 00:00 and are ignored. vatSys's own edit call only changes its own copy, so the bridge then sends the amendment to the network the way vatSys's Flight Plan window does (needs vatSys to give you permission on that aircraft). The result line says 'sent to the network' or 'in vatSys ONLY' with the reason. Please check one on the sweatbox against what another controller sees.
+* Scratchpad note: a note typed in vatSys (the flight plan's Global Ops field, which vatSys shares with other vatSys controllers) goes to the FDD, and a note
+  typed on the FDD is written into vatSys for aircraft you track. 15 characters, capitals. notes=off turns it off.
+* Re-track: after a vatSys crash or reconnect the bridge asks the server which aircraft you had (it remembers for 5 minutes) and takes them back as their flight
+  plans arrive (up to 3 minutes). retrack=off turns it off. The server's 'who tracks what' list is not updated until this has finished.
+* Conflict alerts: the same short-term conflict check as the EuroScope plugin (same separation minima, same warning/critical rules) for aircraft in or just out of
+  the oceanic airspace, reported to the FDD's conflict box for pairs that include an aircraft you track. Nothing is drawn in vatSys itself. conflicts=off turns it off.
+* SELCAL from the FDD is now sent by itself: the two tone pairs go out on the frequency set to transmit in vatSys (its own voice), and when the tones finish
+  vatSys sends the written 'SELCAL AB-CD'. If vatSys voice is not connected, or nothing is set to transmit, the SELCAL window opens as before.
+  selcal=window keeps the old way always. TrackAudio is not involved with vatSys: vatSys has its own voice.
+
+Use
+* Log in to the FDD on the same position you are connected to in vatSys (or put  me=CZQO_FSS  in the cfg).
+* Press the FDD's Track / Transfer / SELCAL / Contact Me buttons. Each result appears in the test window log.
+* Do NOT run EuroScope on the same position at the same time.
+* Tracking, handoff and Contact Me in vatSys on the real VATSIM network reach real pilots and controllers.
+* "Pause the bridge" in the window stops everything at once. Removing the dll and restarting vatSys removes the plugin.
+
+Report back: the log lines (especially FAILED ones). They are also saved in vnaaats-bridge.log next to the dll and, unless
+remotelog=0, copied to the server.
+
+Version 0.11:
+* FDD radio receive from vatSys voice (RX): while vatSys's own voice (Audio for VATSIM) is connected, the bridge tells the server who vatSys is hearing on your
+  frequencies (callsigns and frequency only, nothing is recorded or transmitted). The FDD then shows the talker box, Last RX and F3 as it does with TrackAudio, and Auto RCL waits
+  while somebody is talking. Used only while the bridge is reporting; TrackAudio, if it is connected, is left alone. rx=off turns it off. Needs the server and FDD that go
+  with this bridge (not yet released); the bridge log says 'Radio: reporting what vatSys hears...' once it is sending.
+* Colours and tags, diagnosis: the window's 'Show filter result' now also lists every aircraft the bridge gave NO colour to, with the reason (no callsign found, or an error),
+  because vatSys then draws it itself (announced flights in purple) and the tag items are empty too. Please send that part of the report if some aircraft are purple or have no tag.
+* Current NAT tracks: on by default. 8 seconds after vatSys starts, and every 30 minutes, the bridge reads today's tracks from the natTrak feed and draws them straight onto
+  Maps > Tracks and Airways > Current NAT Tracks (switch that map on in vatSys's Maps menu). Only tracks that are active now are drawn; expired ones and Concorde are left out.
+  The bridge window has a tick box 'Show today's NAT tracks on the map' (untick = the map is emptied) and a 'Refresh NAT tracks now' button; nattracks=off in vnaaats-bridge.cfg starts with it off.
+  If the feed cannot be reached the map is emptied rather than showing old tracks. The same tracks are also saved to the map file for the next start.
+* Conflict alerts on the vatSys screen (as on the EuroScope screen): an aircraft in a reported alert turns yellow (warning: symbol, callsign and tag) or flashes red and white (critical: symbol and callsign).
+  Windows > 'vNAAATS Conflicts' lists the alerts (critical first); double-click a row to select the first aircraft. conflicts=off in vnaaats-bridge.cfg switches the alerts and the colours off.
+  Separation used (equipped pair 15 NM, warning at 17 NM or less; other pairs 60 NM lateral, 10 min same track, 15 min crossing). Alerts are the same ones the FDD shows: pairs where one of the aircraft is tracked by you. The line between the pair is not drawn yet.
+* Sep and PIV (from the EuroScope screen): Windows > 'vNAAATS Sep / PIV'. Type two callsigns, or select an aircraft in vatSys and press 'Use selected as A' / 'as B'.
+  Sep: closest approach (EuroScope label style distance(time)/level difference), levels, whether they are vertically separated, and the status against the Gander SOP chapter 2 minima
+  (equipped pair: 15 NM lateral and longitudinal, warning at 17 NM or less, critical below 15; other pairs: 60 NM lateral, 10 min same track, 15 min crossing; opposite direction needs vertical separation until 15 min before closest approach).
+  PIV: both routes ahead side by side (fix, estimate, level) and the time between the two aircraft at the fixes they share. It is text in a window; nothing is drawn on the radar. An aid only.
+* Transfer lines map (Shannon and GOTA lines): the profile files in this zip are Maps\FIR\Transfer Lines.xml, Positions.xml (lists it) and Colours.xml (adds its violet colour).
+  Copy all three (and Maps\Tracks and Airways\Current NAT Tracks.xml) into the profile folder, restart vatSys, and look under Maps > FIR > Transfer Lines. If the profile is later updated from
+  GitHub, vatSys replaces these files with the published ones, so copy them again until they are published.
+
+If vatSys says "Could not load plugin ... VnaaatsBridge.dll" (running_log.txt: "An attempt was made to load an assembly from a network location"):
+Windows has marked the downloaded files as coming from the internet and .NET refuses to load them. Unblock them: right-click the zip BEFORE extracting it > Properties > tick Unblock > OK,
+or for files already copied, right-click each .dll > Properties > Unblock. Or in PowerShell (Windows):
+  Get-ChildItem -Recurse "$env:USERPROFILE\OneDrive\Documents\vatSys Files\Profiles\NAT\Plugins" | Unblock-File
+(change the path if your Documents folder is not in OneDrive). Then restart vatSys. Do this again after copying each new version.
+
+0.11 rebuild note: the first 0.11 DLL was built against the wrong .NET and vatSys said "Method not found: String.TrimEnd(Char)" (composition error). This zip's VnaaatsBridge.dll is built against the .NET Framework 4.7.2
+reference assemblies. The zip's Labels.xml and Tracks.xml are the EuroScope-look versions (see the 0.7-0.10 notes above): copy them too (keep your old ones as .old).
+
+Release Tag fix: the FDD's Release Tag now uses vatSys's own release (it tells the network to stop tracking), so the aircraft really is released. Before, it only changed vatSys's local copy.
+
+Highlight: the FDD's Highlight button selects the aircraft in vatSys and flashes its symbol white/yellow for 3 seconds (vatSys plugins cannot draw a circle).
+
+Tag first line: the tag's first line (who tracks the aircraft) is now hidden for your OWN aircraft, because it was just your own callsign (for example CZQO_FSS). Other controllers' aircraft still show it. owner=all in vnaaats-bridge.cfg brings it back.
+

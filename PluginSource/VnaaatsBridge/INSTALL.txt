@@ -105,8 +105,8 @@ Version 0.11:
   Sep: closest approach (EuroScope label style distance(time)/level difference), levels, whether they are vertically separated, and the status against the Gander SOP chapter 2 minima
   (equipped pair: 15 NM lateral and longitudinal, warning at 17 NM or less, critical below 15; other pairs: 60 NM lateral, 10 min same track, 15 min crossing; opposite direction needs vertical separation until 15 min before closest approach).
   PIV: both routes ahead side by side (fix, estimate, level) and the time between the two aircraft at the fixes they share. It is text in a window; nothing is drawn on the radar. An aid only.
-* Radar text in Segoe UI (experiment, ON by default): the bridge window has a tick box 'Radar text in Segoe UI' (untick puts vatSys's own font back). In vnaaats-bridge.cfg: font=off keeps vatSys's font, font=Consolas picks another installed font, fontscale=1.1 makes it bigger.
-  It changes the tags, labels and map text on the radar only; vatSys's menus and windows keep their font. Segoe UI is not fixed-width, so tag columns will not line up like Terminus and a tag can be wider or narrower: try fontscale=0.9 or 1.1 if it looks off.
+* Radar text in Consolas (ON by default): the bridge window has a tick box 'Radar text in Consolas' (untick puts vatSys's own font back). In vnaaats-bridge.cfg: font=off keeps vatSys's font, font=Segoe UI picks another installed font, fontscale=1.1 makes it bigger.
+  It changes the tags, labels and map text on the radar only; vatSys's menus and windows keep their font. Consolas is fixed-width like Terminus, so tag columns keep lining up, but a tag can be a little wider or narrower: try fontscale=0.9 or 1.1 if it looks off.
   If the font is not installed the window says so and nothing changes. Not tried in vatSys yet.
 * Transfer lines map (Shannon and GOTA lines): the profile files in this zip are Maps\FIR\Transfer Lines.xml, Positions.xml (lists it) and Colours.xml (adds its violet colour).
   Copy all three (and Maps\Tracks and Airways\Current NAT Tracks.xml) into the profile folder, restart vatSys, and look under Maps > FIR > Transfer Lines. If the profile is later updated from

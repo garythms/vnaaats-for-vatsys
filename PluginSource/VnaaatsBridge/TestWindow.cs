@@ -97,7 +97,7 @@ namespace VnaaatsBridge
             });
 
             y += 36;
-            var fnt = new CheckBox { Left = 10, Top = y + 4, Width = 400, Height = 20, Text = "Radar text in Segoe UI (untick = vatSys's font)", Checked = FontSwap.Wanted };
+            var fnt = new CheckBox { Left = 10, Top = y + 4, Width = 400, Height = 20, Text = "Radar text in Consolas (untick = vatSys's font)", Checked = FontSwap.Wanted };
             fnt.CheckedChanged += (s, e) =>
             {
                 bool on = fnt.Checked;

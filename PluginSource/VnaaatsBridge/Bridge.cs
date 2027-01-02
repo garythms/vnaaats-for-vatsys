@@ -77,6 +77,8 @@ namespace VnaaatsBridge
                         case "selcal": SelcalSend.Window = v == "window"; break;
                         case "chat": PilotChat.Enabled = v != "off" && v != "0"; break;
                         case "rx": RxReport.Enabled = v != "off" && v != "0"; break;
+                        case "font": FontSwap.Name = v; break;
+                        case "fontscale": { double sc; if (double.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out sc) && sc >= 0.5 && sc <= 2.0) { FontSwap.Scale = sc; } break; }
                         case "nattracks": NatTracks.Enabled = v != "off" && v != "0"; break;
                         case "owner": TagData.ShowOwnOwner = v == "all" || v == "on" || v == "1"; break;
                         case "atclist": AtcWindow.Enabled = v != "off" && v != "0"; break;
@@ -209,6 +211,7 @@ namespace VnaaatsBridge
             _slow = new Timer(_ => SlowTasks(), null, 5000, 10000);
             RxReport.Start();
             NatTracks.Start();
+            FontSwap.Start();
         }
 
         // ---- logging -------------------------------------------------------------------------------------

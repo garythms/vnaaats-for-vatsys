@@ -98,6 +98,9 @@ Version 0.11:
   Maps > Tracks and Airways > Current NAT Tracks (switch that map on in vatSys's Maps menu). Only tracks that are active now are drawn; expired ones and Concorde are left out.
   The bridge window has a tick box 'Show today's NAT tracks on the map' (untick = the map is emptied) and a 'Refresh NAT tracks now' button; nattracks=off in vnaaats-bridge.cfg starts with it off.
   If the feed cannot be reached the map is emptied rather than showing old tracks. The same tracks are also saved to the map file for the next start.
+* Conflict alerts on the vatSys screen (as on the EuroScope screen): an aircraft in a reported alert turns yellow (warning: symbol, callsign and tag) or flashes red and white (critical: symbol and callsign).
+  Windows > 'vNAAATS Conflicts' lists the alerts (critical first); double-click a row to select the first aircraft. conflicts=off in vnaaats-bridge.cfg switches the alerts and the colours off.
+  Alerts are the same ones the FDD shows: pairs where one of the aircraft is tracked by you. The line between the pair is not drawn yet.
 * Transfer lines map (Shannon and GOTA lines): the profile files in this zip are Maps\FIR\Transfer Lines.xml, Positions.xml (lists it) and Colours.xml (adds its violet colour).
   Copy all three (and Maps\Tracks and Airways\Current NAT Tracks.xml) into the profile folder, restart vatSys, and look under Maps > FIR > Transfer Lines. If the profile is later updated from
   GitHub, vatSys replaces these files with the published ones, so copy them again until they are published.

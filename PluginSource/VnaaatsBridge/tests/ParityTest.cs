@@ -20,6 +20,10 @@ static class ParityTest
         Is("edited on the FDD, not mine: vatSys is not touched", D("HOLD", "NEW", "HOLD", false, false, out nl) == "");
         Is("just pushed: the old server copy is not written back", D("NEW", "HOLD", "NEW", true, true, out nl) == "");
         Is("cleared on the FDD, mine: write the empty note", D("HOLD", "", "HOLD", true, false, out nl) == "write");
+        var cs = Parity.ParseStatus("BAW1,AAL2,W,5,40,350,350,SAME,55.0,-30.0,60;BAW1,DLH3,C,2,10,360,360,OPP,55.0,-30.0,30;");
+        Is("conflict status: warning", cs["AAL2"] == 1);
+        Is("conflict status: the worse tier wins for an aircraft in two pairs", cs["BAW1"] == 2 && cs["DLH3"] == 2);
+        Is("conflict status: nothing reported = empty", Parity.ParseStatus("").Count == 0);
         string w, t, e;
         PlanEdit.SplitAc("H/B77W/L", out w, out t, out e);
         Is("H/B77W/L split", w == "H" && t == "B77W" && e == "L");

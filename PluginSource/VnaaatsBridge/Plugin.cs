@@ -73,6 +73,12 @@ namespace VnaaatsBridge
                 new ToolStripMenuItem("Relevant controllers"));
             atc.Item.Click += (s, e) => AtcWindow.Show_();
             MMI.AddCustomMenuItem(atc);
+            var conf = new CustomToolStripMenuItem(
+                CustomToolStripMenuItemWindowType.Main,
+                CustomToolStripMenuItemCategory.Windows,
+                new ToolStripMenuItem("vNAAATS Conflicts"));
+            conf.Item.Click += (s, e) => ConflictWindow.Show_();
+            MMI.AddCustomMenuItem(conf);
         }
 
         internal static void ShowWindow()

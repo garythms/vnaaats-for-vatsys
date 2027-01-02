@@ -152,6 +152,10 @@ namespace VnaaatsBridge
             if (l.Voice) { l.Symbol = Green; }
             else if (l.HandoffToMe) { l.Symbol = White; }
             else if (l.Mine) { l.Symbol = Orange; }
+            // a conflict alert on it (same as EuroScope): warning = yellow symbol, callsign and tag; critical = symbol and callsign flash white and red
+            int conf = Parity.ConflictOf(callsign);
+            if (conf == 1) { l.Symbol = Yellow; l.Callsign = Yellow; l.Text = Yellow; }
+            else if (conf == 2) { CustomColour c = Parity.FlashWhite() ? White : Red; l.Symbol = c; l.Callsign = c; }
             return l;
         }
 

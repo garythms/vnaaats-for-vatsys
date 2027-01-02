@@ -174,6 +174,36 @@ namespace VnaaatsBridge
 
         public static string LastConflicts = "";
 
+        // callsign -> 1 (warning) or 2 (critical), for every aircraft in a reported pair: the symbol and callsign are coloured from it
+        private static volatile Dictionary<string, int> _confStatus = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+        public static int ConflictOf(string callsign)
+        {
+            int st;
+            return ConflictsOn && callsign != null && _confStatus.TryGetValue(callsign, out st) ? st : 0;
+        }
+
+        /// <summary>The report lines (A,B,W|C,...) as a callsign -> tier table.</summary>
+        internal static Dictionary<string, int> ParseStatus(string pairs)
+        {
+            var d = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            foreach (string pair in (pairs ?? "").Split(new[] { ';' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                string[] f = pair.Split(',');
+                if (f.Length < 3) { continue; }
+                int tier = f[2] == "C" ? 2 : 1;
+                foreach (string cs in new[] { f[0], f[1] })
+                {
+                    int old;
+                    if (!d.TryGetValue(cs, out old) || old < tier) { d[cs] = tier; }
+                }
+            }
+            return d;
+        }
+
+        /// <summary>Red for a critical conflict flashes with white every second or so, as on the EuroScope screen.</summary>
+        public static bool FlashWhite() { return (DateTime.UtcNow.Ticks / TimeSpan.TicksPerMillisecond) % 2000 >= 1100; }
+
         public static void ConflictsTick()
         {
             if (!ConflictsOn) { return; }
@@ -190,6 +220,7 @@ namespace VnaaatsBridge
             });
             if (!done.WaitOne(8000) || pairs == null) { return; }
             LastConflicts = pairs;
+            _confStatus = ParseStatus(pairs);
             if (pairs == _confLast && (now - _confSentAt).TotalSeconds < 15) { return; }
             _confLast = pairs; _confSentAt = now;
             try { Bridge.Get(Bridge.Url("/PluginConflicts", "&me=" + Uri.EscapeDataString(Bridge.Me()) + "&pairs=" + Uri.EscapeDataString(pairs))); }

@@ -79,6 +79,12 @@ namespace VnaaatsBridge
                 new ToolStripMenuItem("vNAAATS Conflicts"));
             conf.Item.Click += (s, e) => ConflictWindow.Show_();
             MMI.AddCustomMenuItem(conf);
+            var sep = new CustomToolStripMenuItem(
+                CustomToolStripMenuItemWindowType.Main,
+                CustomToolStripMenuItemCategory.Windows,
+                new ToolStripMenuItem("vNAAATS Sep / PIV"));
+            sep.Item.Click += (s, e) => SepWindow.Show_();
+            MMI.AddCustomMenuItem(sep);
         }
 
         internal static void ShowWindow()

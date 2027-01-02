@@ -101,6 +101,10 @@ Version 0.11:
 * Conflict alerts on the vatSys screen (as on the EuroScope screen): an aircraft in a reported alert turns yellow (warning: symbol, callsign and tag) or flashes red and white (critical: symbol and callsign).
   Windows > 'vNAAATS Conflicts' lists the alerts (critical first); double-click a row to select the first aircraft. conflicts=off in vnaaats-bridge.cfg switches the alerts and the colours off.
   Alerts are the same ones the FDD shows: pairs where one of the aircraft is tracked by you. The line between the pair is not drawn yet.
+* Sep and PIV (from the EuroScope screen): Windows > 'vNAAATS Sep / PIV'. Type two callsigns, or select an aircraft in vatSys and press 'Use selected as A' / 'as B'.
+  Sep: closest approach (EuroScope label style distance(time)/level difference), levels, whether they are vertically separated, and the status against the Gander SOP chapter 2 minima
+  (equipped pair: 19 NM lateral, 14 NM longitudinal or 17 NM if the tracks differ 45-89 degrees; other pairs: 60 NM lateral, 10 min same track, 15 min crossing; opposite direction needs vertical separation until 15 min before closest approach).
+  PIV: both routes ahead side by side (fix, estimate, level) and the time between the two aircraft at the fixes they share. It is text in a window; nothing is drawn on the radar. An aid only.
 * Transfer lines map (Shannon and GOTA lines): the profile files in this zip are Maps\FIR\Transfer Lines.xml, Positions.xml (lists it) and Colours.xml (adds its violet colour).
   Copy all three (and Maps\Tracks and Airways\Current NAT Tracks.xml) into the profile folder, restart vatSys, and look under Maps > FIR > Transfer Lines. If the profile is later updated from
   GitHub, vatSys replaces these files with the published ones, so copy them again until they are published.

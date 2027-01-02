@@ -105,6 +105,9 @@ namespace VnaaatsBridge
 
         // ---- the look ------------------------------------------------------------------------------------
 
+        /// <summary>The first line of the tag names who tracks the aircraft. For my own aircraft it is my own callsign, so it is hidden unless vnaaats-bridge.cfg says owner=all.</summary>
+        internal static bool ShowOwnOwner = false;
+
         /// <summary>EuroScope flashes on a 2.2 s cycle: the first half of it is the "white" phase.</summary>
         private static bool FlashWhite { get { return (DateTime.UtcNow.Ticks / TimeSpan.TicksPerMillisecond) % 2200 >= 1100; } }
 
@@ -186,6 +189,8 @@ namespace VnaaatsBridge
                     // the controller who has the aircraft (above the symbol in EuroScope)
                     string who = fdr != null && fdr.ControllingSector != null ? fdr.ControllingSector.Name : "";
                     if (who.Length == 0 && r != null) { who = r.TrackedById; }
+                    // my own callsign over my own aircraft tells me nothing, so it is left out (owner=all in the cfg brings it back)
+                    if (l.Mine && !ShowOwnOwner) { return null; }
                     return l.Tracked && who.Length > 0 ? Item(who, l.Text) : null;
                 }
 

@@ -78,6 +78,7 @@ namespace VnaaatsBridge
                         case "chat": PilotChat.Enabled = v != "off" && v != "0"; break;
                         case "rx": RxReport.Enabled = v != "off" && v != "0"; break;
                         case "nattracks": NatTracks.Enabled = v == "on" || v == "1"; break;
+                        case "owner": TagData.ShowOwnOwner = v == "all" || v == "on" || v == "1"; break;
                         case "atclist": AtcWindow.Enabled = v != "off" && v != "0"; break;
                         case "relevance": Relevance.SetMode(v); break;
                         case "relevantminutes": int rm; if (int.TryParse(v, out rm)) Relevance.Minutes = Math.Max(10, Math.Min(240, rm)); break;

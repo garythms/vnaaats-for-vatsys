@@ -114,3 +114,5 @@ Release Tag fix: the FDD's Release Tag now uses vatSys's own release (it tells t
 
 Highlight: the FDD's Highlight button selects the aircraft in vatSys and flashes its symbol white/yellow for 3 seconds (vatSys plugins cannot draw a circle).
 
+Tag first line: the tag's first line (who tracks the aircraft) is now hidden for your OWN aircraft, because it was just your own callsign (for example CZQO_FSS). Other controllers' aircraft still show it. owner=all in vnaaats-bridge.cfg brings it back.
+

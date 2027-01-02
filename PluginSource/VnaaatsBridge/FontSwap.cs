@@ -8,13 +8,13 @@ namespace VnaaatsBridge
     /// <summary>
     /// Option: draws the radar text (tags, labels, map text) in another typeface, e.g. Segoe UI, instead of vatSys's Terminus.
     /// vatSys keeps its radar fonts in four public static fields (MMI.eurofont_*); this replaces them and asks the radar to rebuild its text.
-    /// Switched on in vnaaats-bridge.cfg with font=Segoe UI (fontscale=1.0 makes it bigger or smaller) or with the tick box in the bridge window.
+    /// On by default (Segoe UI); font=off in vnaaats-bridge.cfg turns it off, font=Consolas (or any installed font) picks another, fontscale=1.0 makes it bigger or smaller, and the tick box in the bridge window switches it live.
     /// Terminus is a fixed-width font, so the columns of a tag will no longer line up exactly with a proportional font.
     /// Only the radar text changes; vatSys's own menus and windows keep Terminus. Unticking puts the original fonts back.
     /// </summary>
     internal static class FontSwap
     {
-        public static string Name = "";            // font=Segoe UI ; empty or "off" = leave vatSys's font alone
+        public static string Name = "Segoe UI";    // on by default; font=off in the cfg (or the tick box) leaves vatSys's own font; font=Consolas etc. picks another
         public static double Scale = 1.0;          // fontscale=1.1
         public const string DefaultName = "Segoe UI";
 

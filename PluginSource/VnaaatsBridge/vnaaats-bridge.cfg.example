@@ -43,5 +43,5 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 
 
 # Radar text (tags, labels, map text) in another typeface instead of vatSys's Terminus, e.g. font=Segoe UI. Proportional fonts do not line up in columns like Terminus.
-#font=Segoe UI
+#font=Segoe UI      (this is the default; font=off keeps vatSys's own font, font=Consolas picks another)
 #fontscale=1.0

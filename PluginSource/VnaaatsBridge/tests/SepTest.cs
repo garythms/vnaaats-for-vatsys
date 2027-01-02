@@ -12,8 +12,8 @@ static class SepTest
         var a = Ac("AAA1", 50, -30, 35000, 90, true);
         var b = Ac("BBB2", 50, -30 - nm12, 35000, 90, true);
         string s = SepWindow.Summary(a, b);
-        Is("equipped pair 12 NM in trail, same level: critical (14 NM needed)", s.Contains("Status: CRITICAL"));
-        Is("mentions the 14 NM minimum", s.Contains("14 NM longitudinal"));
+        Is("equipped pair 12 NM in trail, same level: critical (15 NM needed)", s.Contains("Status: CRITICAL"));
+        Is("mentions the 15 NM minimum", s.Contains("15 NM lateral and longitudinal"));
         b.Alt = 36000;
         s = SepWindow.Summary(a, b);
         Is("1000 ft apart: vertically separated, no alert", s.Contains("vertically separated") && s.Contains("OK (no alert)"));

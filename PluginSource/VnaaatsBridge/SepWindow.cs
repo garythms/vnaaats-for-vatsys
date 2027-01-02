@@ -137,7 +137,7 @@ namespace VnaaatsBridge
             sb.AppendLine("Levels: F" + (int)Math.Round(a.Alt / 100.0) + " and F" + (int)Math.Round(b.Alt / 100.0) + " = " + alt + " ft apart: "
                 + (vsep ? "vertically separated" : "NOT vertically separated (" + (rvsm ? "1000" : "2000") + " ft needed)"));
             sb.AppendLine("Tracks: " + r.Track + (r.Track == "NA" ? " (the paths do not meet ahead)" : ""));
-            sb.AppendLine("Pair: " + (both ? "both equipped (FDD): 19 NM lateral, 14 NM longitudinal (17 NM if the tracks differ 45-89 degrees)"
+            sb.AppendLine("Pair: " + (both ? "both equipped (FDD): 15 NM lateral and longitudinal (warning at 17 NM or less, critical below 15)"
                                            : "not both equipped: 60 NM lateral, 10 min same track, 15 min crossing"));
             sb.AppendLine("Opposite direction: vertical separation until 15 min before closest approach; not needed again once passed by "
                 + (both ? "5 NM" : "10 min"));
@@ -194,7 +194,7 @@ namespace VnaaatsBridge
             }
             if (!any) { sb.AppendLine("  none: the routes share no fix"); }
             sb.AppendLine();
-            sb.AppendLine("Check the minima: same track 10 min / crossing 15 min, or 14 NM (17 NM) for equipped pairs; Mach number technique may reduce 10 min.");
+            sb.AppendLine("Check the minima: same track 10 min / crossing 15 min, or 15 NM for equipped pairs; Mach number technique may reduce 10 min.");
             return sb.ToString();
         }
 

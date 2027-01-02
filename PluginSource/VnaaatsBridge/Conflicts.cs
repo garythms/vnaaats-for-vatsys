@@ -38,10 +38,11 @@ namespace VnaaatsBridge
         public const int SEPV_HIGH = 1700;            // 2000 ft above FL410
         public const int SEPV_SUPERSONIC = 3700;      // 4000 ft supersonic / Concorde
         public const int SEPLAT_NONREDUCED = 60;      // NM
-        public const int SEPLAT_REDUCED = 19;         // NM
-        public const int SEPLON_REDUCED = 17;         // NM, tracks 45 degrees or more apart
-        public const int SEPLON_REDUCED_UNDER45 = 14; // NM, tracks less than 45 degrees apart
-        public const int SEPLON_REDUCED_WARNMARGIN = 5;
+        public const int SEPLAT_REDUCED = 15;         // NM, equipped pairs: lateral
+        public const int SEPLAT_REDUCED_WARN = 17;    // NM, equipped pairs: a warning while the lateral gap is 17 NM or less (critical below 15)
+        public const int SEPLON_REDUCED = 15;         // NM, equipped pairs: longitudinal, whatever the angle between the tracks
+        public const int SEPLON_REDUCED_UNDER45 = 15; // NM (the same: no separate figure for tracks under 45 degrees apart)
+        public const int SEPLON_REDUCED_WARNMARGIN = 2; // NM, warning from this far above the minimum down to it (17 NM or less, critical below 15)
         public const int SEPLON_NONRED_SAME_WARN = 15, SEPLON_NONRED_SAME = 10;
         public const int SEPLON_NONRED_X_WARN = 20, SEPLON_NONRED_X = 15;
         public const int SEPLON_OPP_WARN = 20, SEPLON_OPP = 15;
@@ -180,6 +181,13 @@ namespace VnaaatsBridge
                 }
             }
             if (latSep) { st = 0; }
+            // equipped pair on parallel or opposite tracks: lateral gap of 15 to 17 NM is only a warning (below 15 NM the longitudinal rules above decide)
+            if (latSep && both && !vsep && (track == "SAME" || track == "OPPOSITE"))
+            {
+                double brgW = BearingDeg(A.Lat, A.Lon, B.Lat, B.Lon);
+                double crossW = Math.Abs(nmNow * Math.Sin((brgW - A.Hdg) * Rad));
+                if (crossW <= SEPLAT_REDUCED_WARN) { st = 1; }
+            }
             if (apart && lastDist > 5 && track != "OPPOSITE") { st = 0; }
             r.Status = st;
             return r;

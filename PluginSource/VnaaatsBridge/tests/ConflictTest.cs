@@ -25,14 +25,26 @@ static class ConfTest
         Is("1000 ft or more apart (RVSM): no conflict", Conflicts.Detect(a, d).Status == 0);
         var d2 = Ac("DDD5", 55, -31.8, 35500, 500, 90, false);
         Is("500 ft apart: conflict", Conflicts.Detect(a, d2).Status == 2);
-        // equipped pair, 12 NM behind: critical; 16 NM behind: warning (14 NM minimum, 19 NM warn)
+        // equipped pair, 12 NM behind: critical; 16 NM behind: warning (15 NM minimum, warning up to 17 NM)
         var e1 = Ac("EEE1", 55, -30, 35000, 480, 90, true);
         var e2 = Ac("EEE2", 55, -30.37, 35000, 480, 90, true);   // about 12.7 NM
         Is("equipped 12 NM behind: critical", Conflicts.Detect(e1, e2).Status == 2);
-        var e3 = Ac("EEE3", 55, -30.5, 35000, 480, 90, true);    // about 17 NM
-        Is("equipped 17 NM behind: warning", Conflicts.Detect(e1, e3).Status == 1);
+        var e3 = Ac("EEE3", 55, -30.47, 35000, 480, 90, true);   // about 16 NM
+        Is("equipped 16 NM behind: warning", Conflicts.Detect(e1, e3).Status == 1);
         var e4 = Ac("EEE4", 55, -31.3, 35000, 480, 90, true);    // about 44 NM
+        var e5 = Ac("EEE5", 55, -30.56, 35000, 480, 90, true);   // about 19 NM
+        Is("equipped 19 NM behind: no conflict", Conflicts.Detect(e1, e5).Status == 0);
+        var e6 = Ac("EEE6", 55, -30.41, 35000, 480, 90, true);   // about 14 NM
+        Is("equipped 14 NM behind: critical", Conflicts.Detect(e1, e6).Status == 2);
         Is("equipped 44 NM behind: no conflict", Conflicts.Detect(e1, e4).Status == 0);
+        // equipped pair side by side on parallel tracks: 16 NM apart = warning, 20 NM = fine, 13 NM = no lateral separation
+        var l1 = Ac("LLL1", 55, -30, 35000, 480, 90, true);
+        var l2 = Ac("LLL2", 55 + 16 / 60.0, -30, 35000, 480, 90, true);
+        Is("equipped parallel 16 NM abreast: warning", Conflicts.Detect(l1, l2).Status == 1);
+        var l3 = Ac("LLL3", 55 + 20 / 60.0, -30, 35000, 480, 90, true);
+        Is("equipped parallel 20 NM abreast: fine", Conflicts.Detect(l1, l3).Status == 0);
+        var l4 = Ac("LLL4", 55 + 13 / 60.0, -30, 35000, 480, 90, true);
+        Is("equipped parallel 13 NM abreast: critical", Conflicts.Detect(l1, l4).Status == 2);
         // opposite direction, 2 x 480 kt, 300 NM apart = 18 min, same level: warning; 200 NM = 12 min: critical
         var o1 = Ac("OOO1", 55, -30, 35000, 480, 90, false);
         var o2 = Ac("OOO2", 55, -21.3, 35000, 480, 270, false);  // about 300 NM
@@ -49,8 +61,8 @@ static class ConfTest
         Is("parallel, more than 60 NM apart: fine", Conflicts.Detect(p1, p2).Status == 0);
         // moving apart and more than 5 NM apart: cleared
         var m1 = Ac("MMM1", 55, -30, 35000, 480, 90, true); m1.HavePrev = true; m1.PLat = 55; m1.PLon = -30.05;
-        var m2 = Ac("MMM2", 55, -30.5, 35000, 480, 90, true); m2.HavePrev = true; m2.PLat = 55; m2.PLon = -30.56;
-        Is("closing pair 17 NM apart: alert", Conflicts.Detect(m1, m2).Status == 1);
+        var m2 = Ac("MMM2", 55, -30.47, 35000, 480, 90, true); m2.HavePrev = true; m2.PLat = 55; m2.PLon = -30.53;
+        Is("closing pair 16 NM apart: alert", Conflicts.Detect(m1, m2).Status == 1);
         var g1 = Ac("GGG1", 55, -30, 35000, 480, 90, true); g1.HavePrev = true; g1.PLat = 55; g1.PLon = -30.0;
         var g2 = Ac("GGG2", 55, -30.5, 35000, 480, 90, true); g2.HavePrev = true; g2.PLat = 55; g2.PLon = -30.4;
         Is("same pair moving apart (more than 5 NM): cleared", Conflicts.Detect(g1, g2).Status == 0);

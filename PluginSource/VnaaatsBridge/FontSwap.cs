@@ -6,17 +6,17 @@ using vatsys;
 namespace VnaaatsBridge
 {
     /// <summary>
-    /// Option: draws the radar text (tags, labels, map text) in another typeface, e.g. Segoe UI, instead of vatSys's Terminus.
+    /// Option: draws the radar text (tags, labels, map text) in another typeface, e.g. Consolas, instead of vatSys's Terminus.
     /// vatSys keeps its radar fonts in four public static fields (MMI.eurofont_*); this replaces them and asks the radar to rebuild its text.
-    /// On by default (Segoe UI); font=off in vnaaats-bridge.cfg turns it off, font=Consolas (or any installed font) picks another, fontscale=1.0 makes it bigger or smaller, and the tick box in the bridge window switches it live.
-    /// Terminus is a fixed-width font, so the columns of a tag will no longer line up exactly with a proportional font.
+    /// On by default (Consolas); font=off in vnaaats-bridge.cfg turns it off, font="Segoe UI" (or any installed font) picks another, fontscale=1.0 makes it bigger or smaller, and the tick box in the bridge window switches it live.
+    /// Terminus and Consolas are both fixed-width, so tag columns still line up; a proportional font (Segoe UI) will not.
     /// Only the radar text changes; vatSys's own menus and windows keep Terminus. Unticking puts the original fonts back.
     /// </summary>
     internal static class FontSwap
     {
-        public static string Name = "Segoe UI";    // on by default; font=off in the cfg (or the tick box) leaves vatSys's own font; font=Consolas etc. picks another
+        public static string Name = "Consolas";    // on by default; font=off in the cfg (or the tick box) leaves vatSys's own font; font=Segoe UI etc. picks another
         public static double Scale = 1.0;          // fontscale=1.1
-        public const string DefaultName = "Segoe UI";
+        public const string DefaultName = "Consolas";
 
         private static Font _xlrg, _lrg, _sml, _xsml;   // the originals, kept so it can be undone
         private static bool _swapped;
@@ -31,7 +31,7 @@ namespace VnaaatsBridge
             new Timer(_ => Apply(true), null, 6000, Timeout.Infinite);
         }
 
-        /// <summary>The tick box: on = the chosen font (Segoe UI unless font= names another), off = vatSys's own.</summary>
+        /// <summary>The tick box: on = the chosen font (Consolas unless font= names another), off = vatSys's own.</summary>
         public static string Set(bool on)
         {
             if (on && !Wanted) { Name = DefaultName; }

@@ -36,8 +36,8 @@ key=PASTE_YOUR_PLUGIN_KEY_HERE
 #selcal=auto
 # Tell the server who vatSys's voice is hearing, for the FDD's talker box / Last RX. off = do not.
 #rx=on
-# Build today's NAT tracks as a vatSys map (shows the next time vatSys starts). on = at start-up and every 30 minutes.
-#nattracks=off
+# Today's NAT tracks are drawn on Maps > Tracks and Airways > Current NAT Tracks, built at start-up and every 30 minutes. off = do not.
+#nattracks=on
 # The first line of a tag is who tracks the aircraft. For your own aircraft that is your own callsign, so it is hidden. all = show it again.
 #owner=hidden
 

@@ -94,9 +94,10 @@ Version 0.11:
   with this bridge (not yet released); the bridge log says 'Radio: reporting what vatSys hears...' once it is sending.
 * Colours and tags, diagnosis: the window's 'Show filter result' now also lists every aircraft the bridge gave NO colour to, with the reason (no callsign found, or an error),
   because vatSys then draws it itself (announced flights in purple) and the tag items are empty too. Please send that part of the report if some aircraft are purple or have no tag.
-* Current NAT tracks (option): 'Build today's NAT tracks map' in the window (or nattracks=on in vnaaats-bridge.cfg, which also builds at start-up and every 30 minutes)
-  writes today's tracks from the natTrak feed into  Maps\Tracks and Airways\Current NAT Tracks.xml  of the profile. vatSys reads maps when it STARTS, so the new tracks show the next time vatSys is started:
-  Maps > Tracks and Airways > Current NAT Tracks. If the feed cannot be reached the old file is left as it was.
+* Current NAT tracks: on by default. 8 seconds after vatSys starts, and every 30 minutes, the bridge reads today's tracks from the natTrak feed and draws them straight onto
+  Maps > Tracks and Airways > Current NAT Tracks (switch that map on in vatSys's Maps menu). Only tracks that are active now are drawn; expired ones and Concorde are left out.
+  The bridge window has a tick box 'Show today's NAT tracks on the map' (untick = the map is emptied) and a 'Refresh NAT tracks now' button; nattracks=off in vnaaats-bridge.cfg starts with it off.
+  If the feed cannot be reached the map is emptied rather than showing old tracks. The same tracks are also saved to the map file for the next start.
 * Transfer lines map (Shannon and GOTA lines): the profile files in this zip are Maps\FIR\Transfer Lines.xml, Positions.xml (lists it) and Colours.xml (adds its violet colour).
   Copy all three (and Maps\Tracks and Airways\Current NAT Tracks.xml) into the profile folder, restart vatSys, and look under Maps > FIR > Transfer Lines. If the profile is later updated from
   GitHub, vatSys replaces these files with the published ones, so copy them again until they are published.

@@ -74,12 +74,24 @@ namespace VnaaatsBridge
             AddButton("Poll server now", 200, y, (s, e) => Bridge.PollNow());
             AddButton("Clear log", 370, y, (s, e) => _log.Clear());
             y += 36;
-            AddButton("Build today's NAT tracks map", 10, y, (s, e) =>
+            var nat = new CheckBox { Left = 10, Top = y + 4, Width = 250, Height = 20, Text = "Show today's NAT tracks on the map", Checked = NatTracks.Enabled };
+            nat.CheckedChanged += (s, e) =>
             {
-                Write("Building the NAT tracks map from the natTrak feed...");
+                bool on = nat.Checked;
+                Write(on ? "Building today's NAT tracks from the natTrak feed..." : "Switching the NAT tracks off...");
                 System.Threading.ThreadPool.QueueUserWorkItem(_ =>
                 {
-                    string result = NatTracks.BuildNow(true);
+                    string result = NatTracks.SetEnabled(on);
+                    try { BeginInvoke((Action)(() => Write(result))); } catch { }
+                });
+            };
+            Controls.Add(nat);
+            AddButton("Refresh NAT tracks now", 270, y, (s, e) =>
+            {
+                Write("Refreshing the NAT tracks from the natTrak feed...");
+                System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+                {
+                    string result = NatTracks.Enabled ? NatTracks.BuildNow(true) : "NAT tracks are switched off: tick the box first.";
                     try { BeginInvoke((Action)(() => Write(result))); } catch { }
                 });
             });

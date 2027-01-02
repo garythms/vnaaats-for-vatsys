@@ -77,7 +77,7 @@ namespace VnaaatsBridge
                         case "selcal": SelcalSend.Window = v == "window"; break;
                         case "chat": PilotChat.Enabled = v != "off" && v != "0"; break;
                         case "rx": RxReport.Enabled = v != "off" && v != "0"; break;
-                        case "nattracks": NatTracks.Enabled = v == "on" || v == "1"; break;
+                        case "nattracks": NatTracks.Enabled = v != "off" && v != "0"; break;
                         case "owner": TagData.ShowOwnOwner = v == "all" || v == "on" || v == "1"; break;
                         case "atclist": AtcWindow.Enabled = v != "off" && v != "0"; break;
                         case "relevance": Relevance.SetMode(v); break;
